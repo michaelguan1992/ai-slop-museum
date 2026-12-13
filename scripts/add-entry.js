@@ -12,11 +12,11 @@ for (const part of body.split(/^### /m).slice(1)) {
   const value = part.slice(nl + 1).trim();
   sections[part.slice(0, nl).trim()] = value === "_No response_" ? "" : value;
 }
-const pick = prefix => Object.entries(sections).find(([k]) => k.startsWith(prefix))?.[1] || "";
+const pick = key => Object.entries(sections).find(([k]) => k.includes(key))?.[1] || "";
 
 const url = pick("视频链接").split(/\s/)[0];
 if (!/^https:\/\//i.test(url)) { console.error("Invalid url: " + url); process.exit(1); }
-const tags = TAGS.filter(t => new RegExp("- \\[[xX]\\] " + t).test(pick("翻车方式")));
+const tags = TAGS.filter(t => new RegExp("- \\[[xX]\\] .*" + t).test(pick("翻车方式")));
 const year = parseInt(pick("年份"), 10);
 const entry = {
   id: "issue-" + num,
