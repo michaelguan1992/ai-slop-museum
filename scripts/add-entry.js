@@ -3,7 +3,7 @@
 const fs = require("fs");
 const num = process.argv[2];
 const body = process.env.ISSUE_BODY || "";
-const TAGS = ["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码"];
+const TAGS = ["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码","代码动画翻车"];
 
 // Issue forms render as "### Label\n\nvalue" blocks
 const sections = {};

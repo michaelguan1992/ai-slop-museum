@@ -256,6 +256,7 @@
   "year": 2023,
   "score": 4,
   "tags": [
+   "代码动画翻车",
    "恐怖谷"
   ],
   "note": "用 AI 写剧本、代码驱动低多边形角色 24 小时直播的情景喜剧。笑点、走位和节奏全部诡异。",
@@ -392,6 +393,7 @@
   "year": 2025,
   "score": 4,
   "tags": [
+   "代码动画翻车",
    "肢体乱飞",
    "物理崩坏"
   ],
@@ -409,6 +411,7 @@
   "year": 2025,
   "score": 4,
   "tags": [
+   "代码动画翻车",
    "物理崩坏"
   ],
   "note": "日本创客实验室把 Blender 交给 Claude 操作，它开始自作主张。",
@@ -417,58 +420,134 @@
  },
  {
   "id": "x-2131735828204302838",
-  "title": "@nowxono 的 AI 翻车视频",
-  "title_en": "AI fail posted by @nowxono",
+  "title": "GPT-6.3 Astra 等了一个半小时的 3D 动画",
+  "title_en": "A 3D animation GPT-6.3 Astra spent 90 minutes on",
   "url": "https://x.com/nowxono/status/2131735828204302838",
   "src": "",
-  "model": "",
+  "model": "GPT-6.3 Astra",
   "year": 2026,
-  "score": 3,
-  "tags": [],
-  "note": "馆长从 X 上精选。",
-  "note_en": "Hand-picked from X by the curator.",
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "作者说 Astra 花一小时做了个 2D 版，要求改成 3D 后又等了一个半小时，得到的就是这个。",
+  "note_en": "The poster says Astra took an hour to make a 2D version, then another 90 minutes to turn it 3D. This is the result.",
   "added": "2026-12-13"
  },
  {
   "id": "x-2131724371152736381",
-  "title": "@zkgoudan 的 AI 翻车视频",
-  "title_en": "AI fail posted by @zkgoudan",
+  "title": "别人的 Astra 视频很 6，我的是这样",
+  "title_en": "Everyone's Astra videos look great. Mine looks like this",
   "url": "https://x.com/zkgoudan/status/2131724371152736381",
   "src": "",
-  "model": "",
+  "model": "GPT-6.3 Astra",
   "year": 2026,
-  "score": 3,
-  "tags": [],
-  "note": "馆长从 X 上精选。",
-  "note_en": "Hand-picked from X by the curator.",
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "时间线上都在夸 GPT-6.3 Astra 做视频厉害，作者做出来的却让他当场求救。",
+  "note_en": "The timeline is full of praise for GPT-6.3 Astra's videos. The poster's attempt had him begging for help.",
   "added": "2026-12-13"
  },
  {
   "id": "x-2131856422769954958",
-  "title": "@jony_palino 的 AI 翻车视频",
-  "title_en": "AI fail posted by @jony_palino",
+  "title": "四大模型代码动画对比",
+  "title_en": "Four models compared on code-made animation",
   "url": "https://x.com/jony_palino/status/2131856422769954958",
   "src": "",
-  "model": "",
+  "model": "GPT-6.3 Astra",
   "year": 2026,
   "score": 3,
-  "tags": [],
-  "note": "馆长从 X 上精选。",
-  "note_en": "Hand-picked from X by the curator.",
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "同一个任务交给 GPT-6.3 Astra、Claude Fable 5.2、DeepSeek v4.1 Flash 和 Muse Ember Max，看谁翻得最厉害。",
+  "note_en": "The same task given to GPT-6.3 Astra, Claude Fable 5.2, DeepSeek v4.1 Flash and Muse Ember Max. Spot who fails hardest.",
   "added": "2026-12-13"
  },
  {
   "id": "x-2131805413620519009",
-  "title": "@zymvh 的 AI 翻车视频",
-  "title_en": "AI fail posted by @zymvh",
+  "title": "一句话生成《大闹天宫》",
+  "title_en": "\"Havoc in Heaven\" from a one-line prompt",
   "url": "https://x.com/zymvh/status/2131805413620519009",
   "src": "",
-  "model": "",
+  "model": "GPT-6.3 Astra",
   "year": 2026,
-  "score": 3,
-  "tags": [],
-  "note": "馆长从 X 上精选。",
-  "note_en": "Hand-picked from X by the curator.",
+  "score": 5,
+  "tags": [
+   "代码动画翻车",
+   "肢体乱飞"
+  ],
+  "note": "全网都说 GPT-6.3 Astra 生成 3D 视频很强，作者一句话让它做《大闹天宫》，用他自己的话说“出来了一坨”。",
+  "note_en": "Everyone said GPT-6.3 Astra makes great 3D video. A one-line \"Havoc in Heaven\" prompt produced, in the poster's words, a pile of poo.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "x-2131696993705890298",
+  "title": "一句话生成《哪吒闹海》3D 动画",
+  "title_en": "\"Nezha Conquers the Dragon King\" 3D from one line",
+  "url": "https://x.com/ddny09/status/2131696993705890298",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 5,
+  "tags": [
+   "代码动画翻车",
+   "肢体乱飞"
+  ],
+  "note": "同样是一句话让 GPT-6.3 Astra 做 3D 动画，这条后来被很多人转发当作翻车典型。",
+  "note_en": "Another one-line GPT-6.3 Astra 3D animation, widely reshared as the textbook fail.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "x-2131613927377400302",
+  "title": "全程用 Astra 做的建模动画",
+  "title_en": "A modelling animation made entirely with Astra",
+  "url": "https://x.com/Liuhua/status/2131613927377400302",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "说好的一句话生成完美建模动画，作者全程用 GPT-6.3 Astra，结果自评“一坨大粪”。",
+  "note_en": "Promised perfect modelled animation from one sentence. Made start to finish with GPT-6.3 Astra; the poster's own verdict is unprintable.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "x-2131992514517475463",
+  "title": "人类一败涂地：驯服 Astra 失败合集",
+  "title_en": "Humans lose: a compilation of failing to tame Astra",
+  "url": "https://x.com/nana_ai_diary/status/2131992514517475463",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 5,
+  "tags": [
+   "代码动画翻车",
+   "物理崩坏"
+  ],
+  "note": "一条把大家驯服 GPT-6.3 Astra 失败的作品剪在一起的合集，请选出你心中的最佳 MVP。",
+  "note_en": "A compilation of everyone's failed attempts to tame GPT-6.3 Astra. Vote for your MVP.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "x-2014756378804723899",
+  "title": "Sora 四分之一的生成会崩成这样",
+  "title_en": "A quarter of Sora generations glitch out like this",
+  "url": "https://x.com/AlfredAlfer77/status/2014756378804723899",
+  "src": "",
+  "model": "Sora 2",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "融脸变形"
+  ],
+  "note": "作者说大约 25% 的 Sora 生成结果会严重崩坏，这里是一些例子。",
+  "note_en": "The poster says about 25% of Sora generations glitch badly. Here are some.",
   "added": "2026-12-13"
  }
 ]

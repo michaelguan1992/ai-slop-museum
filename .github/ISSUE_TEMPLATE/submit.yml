@@ -48,6 +48,7 @@ body:
         - label: Uncanny valley / 恐怖谷
         - label: Cursed ads / 诡异广告
         - label: Garbled text / 文字乱码
+        - label: AI-coded animation (Blender, code) / 代码动画翻车
   - type: textarea
     id: note
     attributes:
