@@ -15,7 +15,24 @@ for (const part of body.split(/^### /m).slice(1)) {
 const pick = key => Object.entries(sections).find(([k]) => k.includes(key))?.[1] || "";
 
 const url = pick("视频链接").split(/\s/)[0];
-if (!/^https:\/\//i.test(url)) { console.error("Invalid url: " + url); process.exit(1); }
+// Only accept links the site can embed and play in place
+function embeddable(u) {
+  let x; try { x = new URL(u); } catch (e) { return false; }
+  if (x.protocol !== "https:") return false;
+  const h = x.hostname.replace(/^www\.|^m\./, "");
+  if (h === "youtu.be") return /^\/[\w-]{11}$/.test(x.pathname);
+  if (h.endsWith("youtube.com")) return /^[\w-]{11}$/.test(x.searchParams.get("v") || "") || /\/(shorts|embed|live)\/[\w-]{11}/.test(x.pathname);
+  if (h === "x.com" || h === "twitter.com") return /\/status\/\d+/.test(x.pathname);
+  if (h.endsWith("tiktok.com")) return /\/video\/\d+/.test(x.pathname);
+  if (h.endsWith("bilibili.com")) return /\/video\/BV\w+/.test(x.pathname);
+  if (h === "vimeo.com") return /^\/\d+/.test(x.pathname);
+  return false;
+}
+if (!embeddable(url)) {
+  console.error("Not an embeddable video link: " + url);
+  fs.writeFileSync("rejected.txt", url);
+  process.exit(0);
+}
 const tags = TAGS.filter(t => new RegExp("- \\[[xX]\\] .*" + t).test(pick("翻车方式")));
 const year = parseInt(pick("年份"), 10);
 const entry = {

@@ -7,7 +7,7 @@ body:
     id: url
     attributes:
       label: Video link / 视频链接
-      description: YouTube, X, TikTok, Bilibili and Vimeo links play directly on the site / 这些平台的链接可以直接在网站上播放
+      description: Only YouTube, X, TikTok, Bilibili and Vimeo video links are accepted; other links are rejected automatically. / 只接受 YouTube、X、TikTok、B站、Vimeo 的视频链接，其他链接会被自动拒收。
       placeholder: https://www.youtube.com/watch?v=...
     validations:
       required: true
