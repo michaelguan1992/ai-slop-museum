@@ -156,7 +156,7 @@ function card(e,big){
   const h=hue(e.id),url=safe(e.url),src=safe(e.src),em=url&&embed(url),title=L(e,"title"),note=L(e,"note");
   const tags=(e.tags||[]).filter(x=>TAGS.includes(x)),sc=Math.max(1,Math.min(5,+e.score||3));
   const bg=`background:linear-gradient(135deg,hsl(${h} 75% 42%),hsl(${(h+70)%360} 70% 22%))`;
-  const label=`<span class="chipm">${esc(em?em.kind:host(url))} · ${esc(e.model||t("unknown"))}${e.year?" · "+esc(e.year):""}</span>`;
+  const label=`<span class="chipm">${esc(em?em.kind:host(url))} · ${esc(L(e,"model")||t("unknown"))}${e.year?" · "+esc(e.year):""}</span>`;
   const crown=big?`<span class="crown">${esc(t("crown"))}</span>`:"";
   const media=em?`<button class="facade" style="${bg}" data-id="${esc(e.id)}" aria-label="${esc(t("play")+title)}">${em.thumb?`<img src="${esc(em.thumb)}" alt="" loading="lazy">`:`<span class="t">${esc(title)}</span>`}<span class="play"></span>${label}${crown}</button>`
     :`<a class="facade" style="${bg}" href="${esc(url)}" target="_blank" rel="noopener"><span class="t">${esc(title)}</span>${label}${crown}</a>`;
