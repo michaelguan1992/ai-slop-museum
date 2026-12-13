@@ -1,0 +1,55 @@
+name: 投稿一部 AI 烂片
+description: 提交一个做得很烂的 AI 视频，馆长审核后上墙
+title: "[投稿] "
+labels: ["投稿"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 视频链接
+      description: YouTube、X、TikTok、B站、Vimeo 的链接可以直接在网站上播放
+      placeholder: https://www.youtube.com/watch?v=...
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 标题
+      placeholder: 比如：AI 吃面条的威尔·史密斯
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 用的什么模型（知道的话）
+      placeholder: Sora、Veo、Kling、Runway…
+  - type: input
+    id: year
+    attributes:
+      label: 年份
+      placeholder: "2025"
+  - type: dropdown
+    id: score
+    attributes:
+      label: 烂度（1 到 5）
+      options: ["3", "1", "2", "4", "5"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: tags
+    attributes:
+      label: 翻车方式
+      options:
+        - label: 多指怪手
+        - label: 融脸变形
+        - label: 肢体乱飞
+        - label: 物理崩坏
+        - label: 吃东西翻车
+        - label: 恐怖谷
+        - label: 诡异广告
+        - label: 文字乱码
+  - type: textarea
+    id: note
+    attributes:
+      label: 烂在哪
+      placeholder: 第 3 秒手指变成了 7 根…

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 烂片博物馆</title>
+<meta name="description" content="收集网上那些一眼就能看出是 AI 做的、做得很烂的视频：六根手指、融化的脸、物理崩坏、诡异的 AI 广告。">
+<meta name="submit-url" content="https://github.com/michaelguan1992/ai-slop-museum/issues/new?template=submit.yml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f33d6,#0d1566);--card:light-dark(#ffffff,#161d52);--cink:light-dark(#10153d,#eef0ff);--mut:light-dark(#5b6290,#a9b0e0);--acc:#ffe14a;--red:#ff3b30;--cy:#21e3ff;--line:light-dark(#dfe2f3,#2a3378);--go:light-dark(#10153d,#ffe14a);--goi:light-dark(#fff,#10153d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:900 18px "Noto Sans SC"}.logo b{color:var(--acc)}
+.btn{font:700 15px "Noto Sans SC";border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--acc);color:#10153d;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding:36px 0 44px}
+h1{font:900 clamp(40px,6.4vw,76px)/1.02 "Archivo Black","Noto Sans SC",sans-serif;margin:0 0 18px}
+.gl{text-shadow:3px 0 var(--red),-3px 0 var(--cy)}
+.lede{font-size:18px;max-width:30em;opacity:.92;margin:0 0 24px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stats div{font-size:14px;opacity:.85}.stats b{display:block;font:900 34px "Archivo Black",sans-serif;color:var(--acc)}
+.card{background:var(--card);color:var(--cink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.hero .card{box-shadow:0 18px 50px rgba(0,0,30,.35)}
+.media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.media.tall{aspect-ratio:auto;min-height:360px;background:var(--card)}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media.tall iframe{position:static;height:560px}
+.facade{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:18px}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.facade .t{font:900 clamp(20px,3vw,36px)/1.1 "Noto Sans SC";text-shadow:4px 0 var(--red),-4px 0 var(--cy);transform:skew(-6deg) rotate(-2deg);position:relative}
+.facade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);z-index:1}
+.play{position:absolute;z-index:2;width:72px;height:72px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.play::after{content:"";border-left:22px solid #10153d;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.facade:hover .play,.facade:focus-visible .play{transform:scale(1.08)}
+.chipm{position:absolute;left:12px;bottom:10px;z-index:2;font:700 12px "Noto Sans SC";background:rgba(0,0,0,.55);padding:3px 9px;border-radius:99px}
+.crown{position:absolute;right:12px;top:10px;z-index:2;font:900 13px "Noto Sans SC";background:var(--acc);color:#10153d;padding:3px 10px;border-radius:99px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.body h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+.meta{font-size:13px;color:var(--mut);margin-bottom:8px}
+.note{margin:0 0 12px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:light-dark(#eef0ff,#232c70)}
+.slop{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin:auto 0 12px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--red))}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{font-weight:700;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:99px;border:2px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.links a.go{background:var(--go);color:var(--goi);border-color:var(--go)}
+section.band{background:var(--card);color:var(--cink);padding:40px 0 56px}
+h2{font:900 30px/1.15 "Noto Sans SC";margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px}
+.chip{flex:none;font:700 14px "Noto Sans SC";border:2px solid var(--line);background:transparent;color:var(--cink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tools input,.tools select{font:16px "Noto Sans SC";padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--cink);min-height:44px}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.grid .card{border:2px solid var(--line)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.sec2{padding:44px 0 60px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:22px 0 26px}
+.steps div{border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:16px}
+.steps b{display:block;font:900 28px "Archivo Black",sans-serif;color:var(--acc)}
+footer{padding:26px 0 40px;font-size:14px;opacity:.85}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><div class="top"><div class="logo">AI <b>烂片</b>博物馆</div><a class="btn ghost" href="#submit">投稿一部烂片</a></div></header>
+
+<div class="w hero">
+  <div>
+    <h1>人类最好的<br><span class="gl">AI 翻车</span><br>都在这里</h1>
+    <p class="lede">六根手指、融化的脸、穿模的面条、会自己长腿的体操运动员。我们收集网上那些一眼就能看出是 AI 做的、做得很烂的视频。</p>
+    <a class="btn" href="#gallery">开始参观</a>
+    <div class="stats"><div><b id="nAll">0</b>部馆藏</div><div><b id="nPlay">0</b>部可直接播放</div><div><b id="nTags">0</b>种翻车方式</div></div>
+  </div>
+  <div id="featured"></div>
+</div>
+
+<section class="band" id="gallery">
+  <div class="w">
+    <h2>展厅</h2>
+    <p class="sub">点画面直接播放。视频都嵌入自原平台，本站不转存。</p>
+    <div class="filters" id="filters"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜索标题、模型、品牌…" aria-label="搜索">
+      <select id="sort" aria-label="排序"><option value="new">最新收录</option><option value="slop">最烂优先</option><option value="year">按年份</option></select>
+    </div>
+    <div class="grid" id="grid"><div class="empty">正在搬运馆藏…</div></div>
+  </div>
+</section>
+
+<section class="sec2" id="submit">
+  <div class="w">
+    <h2>投稿一部烂片</h2>
+    <p class="sub" style="color:inherit;opacity:.85">支持 YouTube、X、TikTok、B站、Vimeo 链接，这些平台的视频可以直接在本站播放。</p>
+    <div class="steps">
+      <div><b>1</b>点下面的按钮，贴上视频链接，选翻车方式</div>
+      <div><b>2</b>馆长审核，确认是真·AI 烂片</div>
+      <div><b>3</b>通过后几分钟内自动上墙</div>
+    </div>
+    <a class="btn" id="submitBtn" href="#" target="_blank" rel="noopener">去投稿</a>
+  </div>
+</section>
+
+<footer class="w"><div>AI 烂片博物馆 · 所有视频版权归原作者，本站只嵌入原平台播放器。</div><div style="font-size:13px;opacity:.8">烂度是馆方主观打分。</div></footer>
+
+<script>
+{
+const SUBMIT_URL=document.querySelector('meta[name=submit-url]')?.content||"";
+const TAGS=["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码"];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(u||"")?u:"";
+const host=u=>{try{return new URL(u).hostname.replace(/^www\.|^m\./,"")}catch(e){return""}};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h%360};
+
+// Work out an embeddable player from a video link
+function embed(u){
+  let m,url;try{url=new URL(u)}catch(e){return null}
+  const h=url.hostname.replace(/^www\.|^m\./,"");
+  if(h==="youtu.be")m=url.pathname.slice(1);
+  else if(h.endsWith("youtube.com"))m=url.searchParams.get("v")||(url.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1];
+  if(m&&/^[\w-]{11}$/.test(m))return{kind:"YouTube",src:`https://www.youtube-nocookie.com/embed/${m}?autoplay=1&rel=0`,thumb:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
+  if((h==="x.com"||h==="twitter.com")&&(m=url.pathname.match(/\/status\/(\d+)/)))return{kind:"X",tall:true,src:`https://platform.twitter.com/embed/Tweet.html?id=${m[1]}&dnt=true&lang=zh-cn`};
+  if(h.endsWith("tiktok.com")&&(m=url.pathname.match(/\/video\/(\d+)/)))return{kind:"TikTok",tall:true,src:`https://www.tiktok.com/embed/v2/${m[1]}`};
+  if(h.endsWith("bilibili.com")&&(m=url.pathname.match(/\/video\/(BV\w+)/)))return{kind:"B站",src:`https://player.bilibili.com/player.html?bvid=${m[1]}&autoplay=1&high_quality=1`};
+  if(h==="vimeo.com"&&(m=url.pathname.match(/^\/(\d+)/)))return{kind:"Vimeo",src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`};
+  return null;
+}
+
+let entries=[],tag="全部";
+function card(e,big){
+  const h=hue(e.id),url=safe(e.url),src=safe(e.src),em=url&&embed(url);
+  const tags=(e.tags||[]).filter(t=>TAGS.includes(t)),sc=Math.max(1,Math.min(5,+e.score||3));
+  const bg=`background:linear-gradient(135deg,hsl(${h} 75% 42%),hsl(${(h+70)%360} 70% 22%))`;
+  const label=`<span class="chipm">${esc(em?em.kind:host(url))} · ${esc(e.model||"未知模型")}${e.year?" · "+esc(e.year):""}</span>`;
+  const media=em?`<button class="facade" style="${bg}" data-id="${esc(e.id)}" aria-label="播放：${esc(e.title)}">${em.thumb?`<img src="${esc(em.thumb)}" alt="" loading="lazy">`:`<span class="t">${esc(e.title)}</span>`}<span class="play"></span>${label}${big?'<span class="crown">镇馆之宝</span>':""}</button>`
+    :`<a class="facade" style="${bg}" href="${esc(url)}" target="_blank" rel="noopener"><span class="t">${esc(e.title)}</span>${label}${big?'<span class="crown">镇馆之宝</span>':""}</a>`;
+  return `<article class="card"><div class="media">${media}</div>
+  <div class="body"><h3>${esc(e.title)}</h3>
+    <div class="meta">${em?"点画面直接播放":"原视频无法嵌入，点击跳转观看"}</div>
+    ${e.note?`<p class="note">${esc(e.note)}</p>`:""}
+    <div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="slop">烂度<div class="bar"><u style="width:${sc*20}%"></u></div><b>${sc}/5</b></div>
+    <div class="links">${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">原平台打开</a>`:""}${src&&src!==url?`<a href="${esc(src)}" target="_blank" rel="noopener">相关报道</a>`:""}</div>
+  </div></article>`;
+}
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),so=$("#sort").value;
+  let list=entries.filter(e=>(tag==="全部"||(e.tags||[]).includes(tag))&&(!q||[e.title,e.model,e.note,e.url].join(" ").toLowerCase().includes(q)));
+  const idx=new Map(entries.map((e,i)=>[e.id,i]));
+  list.sort(so==="slop"?(a,b)=>(b.score||0)-(a.score||0)||idx.get(b.id)-idx.get(a.id):so==="year"?(a,b)=>(b.year||0)-(a.year||0):(a,b)=>idx.get(b.id)-idx.get(a.id));
+  $("#grid").innerHTML=list.length?list.map(e=>card(e)).join(""):`<div class="empty">这个分类下还没有馆藏。<a href="#submit">投一部？</a></div>`;
+  const best=[...entries].filter(e=>embed(safe(e.url)||"x")).sort((a,b)=>(b.score||0)-(a.score||0)||idx.get(a.id)-idx.get(b.id))[0]||entries[0];
+  $("#featured").innerHTML=best?card(best,true):"";
+  $("#nAll").textContent=entries.length;
+  $("#nPlay").textContent=entries.filter(e=>embed(safe(e.url)||"x")).length;
+  $("#nTags").textContent=new Set(entries.flatMap(e=>e.tags||[])).size;
+  const counts={};entries.forEach(e=>(e.tags||[]).forEach(t=>counts[t]=(counts[t]||0)+1));
+  $("#filters").innerHTML=["全部",...TAGS].map(t=>`<button class="chip" aria-pressed="${t===tag}" data-t="${esc(t)}">${esc(t)} ${t==="全部"?entries.length:(counts[t]||0)}</button>`).join("");
+}
+
+document.addEventListener("click",ev=>{
+  const f=ev.target.closest("button.facade");
+  if(f){const e=entries.find(x=>x.id===f.dataset.id),em=e&&embed(e.url);if(!em)return;
+    const box=f.parentElement;box.classList.toggle("tall",!!em.tall);
+    const ifr=document.createElement("iframe");ifr.src=em.src;ifr.title=e.title;
+    ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;
+    box.replaceChildren(ifr);return}
+  const c=ev.target.closest("[data-t]");if(c){tag=c.dataset.t;render()}
+});
+$("#q").addEventListener("input",render);
+$("#sort").addEventListener("change",render);
+const sb=$("#submitBtn");if(SUBMIT_URL)sb.href=SUBMIT_URL;else{sb.textContent="投稿通道即将开放";sb.removeAttribute("href");sb.style.opacity=".6"}
+
+fetch("videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{entries=Array.isArray(d)?d.filter(e=>e&&e.id&&e.title):[];render()})
+ .catch(()=>{$("#grid").innerHTML='<div class="empty">馆藏加载失败，请刷新重试。</div>'});
+}
+</script>
+</body>
+</html>
