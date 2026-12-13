@@ -6,6 +6,8 @@
 <title>Museum of AI Slop</title>
 <meta name="description" content="A museum of terrible AI-generated videos: extra fingers, melting faces, broken physics and cursed AI ads. 收集做得很烂的 AI 视频。">
 <meta name="submit-url" content="https://github.com/michaelguan1992/ai-slop-museum/issues/new?template=submit.yml">
+<meta name="supabase-url" content="">
+<meta name="supabase-key" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +75,24 @@ footer{padding:26px 0 40px;font-size:14px;opacity:.85}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .lang{font:700 14px "Noto Sans SC";background:transparent;color:inherit;border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
 .topr{display:flex;gap:10px;flex-wrap:wrap}
+.vote{font:700 14px "Noto Sans SC";border:2px solid var(--red);background:transparent;color:var(--cink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.vote[aria-pressed=true]{background:var(--red);color:#fff}
+.vote:disabled{opacity:.6;cursor:wait}
+.board{background:var(--acc);color:#10153d;padding:40px 0 48px}
+.board .sub{color:#10153d;opacity:.8}
+.live{display:inline-flex;align-items:center;gap:8px;font:700 13px "Noto Sans SC";margin-bottom:10px}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.rows{display:grid;gap:10px;counter-reset:r}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:10px 14px}
+.row .n{font:900 26px "Archivo Black",sans-serif;text-align:center}
+.row:nth-child(1) .n{color:var(--red)}
+.row b{display:block;line-height:1.3}
+.row .bar{margin-top:6px;height:10px}
+.row .vote{color:#10153d}
+.row .vote[aria-pressed=true]{color:#fff}
+.row .cnt{font:900 18px "Archivo Black",sans-serif}
+@media(max-width:600px){.row{grid-template-columns:32px minmax(0,1fr)}.row .vote{grid-column:2;justify-self:start}}
 </style>
 </head>
 <body>
@@ -88,6 +108,15 @@ footer{padding:26px 0 40px;font-size:14px;opacity:.85}
   <div id="featured"></div>
 </div>
 
+<section class="board" id="board" hidden>
+  <div class="w">
+    <div class="live" data-i="live"></div>
+    <h2 data-i="boardH"></h2>
+    <p class="sub" data-i="boardSub"></p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
 <section class="band" id="gallery">
   <div class="w">
     <h2 data-i="gallery"></h2>
@@ -95,7 +124,7 @@ footer{padding:26px 0 40px;font-size:14px;opacity:.85}
     <div class="filters" id="filters"></div>
     <div class="tools">
       <input id="q" type="search">
-      <select id="sort"><option value="new"></option><option value="slop"></option><option value="year"></option></select>
+      <select id="sort"><option value="votes" hidden></option><option value="new"></option><option value="slop"></option><option value="year"></option></select>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -122,8 +151,8 @@ const SUBMIT_URL=document.querySelector('meta[name=submit-url]')?.content||"";
 const TAGS=["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码","代码动画翻车"];
 const TAG_EN={"多指怪手":"Extra fingers","融脸变形":"Melting faces","肢体乱飞":"Limb chaos","物理崩坏":"Broken physics","吃东西翻车":"Eating fails","恐怖谷":"Uncanny valley","诡异广告":"Cursed ads","文字乱码":"Garbled text","代码动画翻车":"AI-coded animation"};
 const T={
- en:{logo:'Museum of <b>AI Slop</b>',submitTop:"Submit slop",h1:'The finest<br><span class="gl">AI fails</span><br>ever made',lede:"Six fingers, melting faces, spaghetti that phases through mouths, gymnasts who grow extra legs. We collect AI-generated videos so bad you can spot them in one second.",enter:"Enter the gallery",sAll:"pieces in the collection",sPlay:"play right here",sTags:"ways to fail",gallery:"The gallery",gallerySub:"Tap a video to play it here. Every clip is embedded from its original platform, never re-uploaded.",search:"Search titles, models, brands…",sortNew:"Newest first",sortSlop:"Sloppiest first",sortYear:"By year",all:"All",submitH:"Submit a piece of slop",submitSub:"YouTube, X, TikTok, Bilibili and Vimeo links play directly on this site.",st1:"Open the form below, paste the video link and pick how it fails",st2:"The curator checks it's genuine AI slop",st3:"Once approved, it's on the wall within minutes",submitGo:"Submit on GitHub",submitSoon:"Submissions open soon",foot1:"Museum of AI Slop · All videos belong to their creators; this site only embeds the original players.",foot2:"Slop scores are the curator's opinion.",loading:"Hauling in the collection…",failed:"Couldn't load the collection. Please refresh.",empty:"Nothing in this category yet.",emptyCta:"Submit one?",unknown:"Unknown model",playHere:"Tap the video to play it here",noEmbed:"The original can't be embedded. Tap to watch it at the source",open:"Open original",press:"Press coverage",slop:"Slop",crown:"Masterpiece",play:"Play: ",lang:"中文"},
- zh:{logo:'AI <b>烂片</b>博物馆',submitTop:"投稿一部烂片",h1:'人类最好的<br><span class="gl">AI 翻车</span><br>都在这里',lede:"六根手指、融化的脸、穿模的面条、会自己长腿的体操运动员。我们收集网上那些一眼就能看出是 AI 做的、做得很烂的视频。",enter:"开始参观",sAll:"部馆藏",sPlay:"部可直接播放",sTags:"种翻车方式",gallery:"展厅",gallerySub:"点画面直接播放。视频都嵌入自原平台，本站不转存。",search:"搜索标题、模型、品牌…",sortNew:"最新收录",sortSlop:"最烂优先",sortYear:"按年份",all:"全部",submitH:"投稿一部烂片",submitSub:"支持 YouTube、X、TikTok、B站、Vimeo 链接，这些平台的视频可以直接在本站播放。",st1:"点下面的按钮，贴上视频链接，选翻车方式",st2:"馆长审核，确认是真·AI 烂片",st3:"通过后几分钟内自动上墙",submitGo:"去 GitHub 投稿",submitSoon:"投稿通道即将开放",foot1:"AI 烂片博物馆 · 所有视频版权归原作者，本站只嵌入原平台播放器。",foot2:"烂度是馆方主观打分。",loading:"正在搬运馆藏…",failed:"馆藏加载失败，请刷新重试。",empty:"这个分类下还没有馆藏。",emptyCta:"投一部？",unknown:"未知模型",playHere:"点画面直接播放",noEmbed:"原视频无法嵌入，点击跳转观看",open:"原平台打开",press:"相关报道",slop:"烂度",crown:"镇馆之宝",play:"播放：",lang:"English"}
+ en:{logo:'Museum of <b>AI Slop</b>',submitTop:"Submit slop",h1:'The finest<br><span class="gl">AI fails</span><br>ever made',lede:"Six fingers, melting faces, spaghetti that phases through mouths, gymnasts who grow extra legs. We collect AI-generated videos so bad you can spot them in one second.",enter:"Enter the gallery",sAll:"pieces in the collection",sPlay:"play right here",sTags:"ways to fail",gallery:"The gallery",gallerySub:"Tap a video to play it here. Every clip is embedded from its original platform, never re-uploaded.",search:"Search titles, models, brands…",sortNew:"Newest first",sortSlop:"Sloppiest first",sortYear:"By year",all:"All",submitH:"Submit a piece of slop",submitSub:"YouTube, X, TikTok, Bilibili and Vimeo links play directly on this site.",st1:"Open the form below, paste the video link and pick how it fails",st2:"The curator checks it's genuine AI slop",st3:"Once approved, it's on the wall within minutes",submitGo:"Submit on GitHub",submitSoon:"Submissions open soon",foot1:"Museum of AI Slop · All videos belong to their creators; this site only embeds the original players.",foot2:"Slop scores are the curator's opinion. Votes are counted once per network, without storing IP addresses.",loading:"Hauling in the collection…",failed:"Couldn't load the collection. Please refresh.",empty:"Nothing in this category yet.",emptyCta:"Submit one?",unknown:"Unknown model",playHere:"Tap the video to play it here",noEmbed:"The original can't be embedded. Tap to watch it at the source",open:"Open original",press:"Press coverage",slop:"Slop",crown:"Masterpiece",play:"Play: ",lang:"中文",live:"Live",boardH:"The sloppiest, as voted by you",boardSub:"One vote per video per person. Tap again to take your vote back.",vote:"Sloppy!",voteAria:"Vote for ",sortVotes:"Most votes",noVotes:"No votes yet. Be the first to vote below.",voteLimit:"Easy there. You can vote again in a bit.",voteFail:"Vote didn't go through. Try again."},
+ zh:{logo:'AI <b>烂片</b>博物馆',submitTop:"投稿一部烂片",h1:'人类最好的<br><span class="gl">AI 翻车</span><br>都在这里',lede:"六根手指、融化的脸、穿模的面条、会自己长腿的体操运动员。我们收集网上那些一眼就能看出是 AI 做的、做得很烂的视频。",enter:"开始参观",sAll:"部馆藏",sPlay:"部可直接播放",sTags:"种翻车方式",gallery:"展厅",gallerySub:"点画面直接播放。视频都嵌入自原平台，本站不转存。",search:"搜索标题、模型、品牌…",sortNew:"最新收录",sortSlop:"最烂优先",sortYear:"按年份",all:"全部",submitH:"投稿一部烂片",submitSub:"支持 YouTube、X、TikTok、B站、Vimeo 链接，这些平台的视频可以直接在本站播放。",st1:"点下面的按钮，贴上视频链接，选翻车方式",st2:"馆长审核，确认是真·AI 烂片",st3:"通过后几分钟内自动上墙",submitGo:"去 GitHub 投稿",submitSoon:"投稿通道即将开放",foot1:"AI 烂片博物馆 · 所有视频版权归原作者，本站只嵌入原平台播放器。",foot2:"烂度是馆方主观打分。投票按网络计数，不保存 IP 地址。",loading:"正在搬运馆藏…",failed:"馆藏加载失败，请刷新重试。",empty:"这个分类下还没有馆藏。",emptyCta:"投一部？",unknown:"未知模型",playHere:"点画面直接播放",noEmbed:"原视频无法嵌入，点击跳转观看",open:"原平台打开",press:"相关报道",slop:"烂度",crown:"镇馆之宝",play:"播放：",lang:"English",live:"实时",boardH:"最烂排行榜，由你投票决定",boardSub:"每人每部只能投一票，再点一次可以撤回。",vote:"烂！",voteAria:"投票给：",sortVotes:"票数最多",noVotes:"还没有人投票，去下面投出第一票吧。",voteLimit:"投得太快了，稍等一会儿再投。",voteFail:"投票没成功，请再试一次。"}
 };
 let lang="en";
 try{const s=localStorage.getItem("lang");if(s==="zh"||s==="en")lang=s}catch(e){}
@@ -166,7 +195,7 @@ function card(e,big){
     ${note?`<p class="note">${esc(note)}</p>`:""}
     <div class="tags">${tags.map(x=>`<span class="tag">${esc(tagName(x))}</span>`).join("")}</div>
     <div class="slop">${esc(t("slop"))}<div class="bar"><u style="width:${sc*20}%"></u></div><b>${sc}/5</b></div>
-    <div class="links">${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}${src&&src!==url?`<a href="${esc(src)}" target="_blank" rel="noopener">${esc(t("press"))}</a>`:""}</div>
+    <div class="links">${voteBtn(e)}${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}${src&&src!==url?`<a href="${esc(src)}" target="_blank" rel="noopener">${esc(t("press"))}</a>`:""}</div>
   </div></article>`;
 }
 
@@ -176,20 +205,32 @@ function chrome(){
   document.querySelectorAll("[data-i]").forEach(n=>{const v=t(n.dataset.i);if(n.hasAttribute("data-html")||/<b>|<br>/.test(v))n.innerHTML=v;else n.textContent=v});
   $("#lang").textContent=t("lang");
   $("#q").placeholder=t("search");$("#q").setAttribute("aria-label",t("search"));
-  const o=$("#sort").options;o[0].text=t("sortNew");o[1].text=t("sortSlop");o[2].text=t("sortYear");
+  const o=$("#sort").options;o[0].text=t("sortVotes");o[1].text=t("sortNew");o[2].text=t("sortSlop");o[3].text=t("sortYear");
   const sb=$("#submitBtn");if(SUBMIT_URL)sb.href=SUBMIT_URL;else{sb.textContent=t("submitSoon");sb.removeAttribute("href");sb.style.opacity=".6"}
 }
 
+const SB=(document.querySelector('meta[name=supabase-url]')?.content||"").replace(/\/$/,""),SBK=document.querySelector('meta[name=supabase-key]')?.content||"";
+let tallies={},mine=new Set(),voting=false,cid="";
+try{cid=localStorage.getItem("cid")||"";if(!cid){cid=crypto.randomUUID();localStorage.setItem("cid",cid)}}catch(e){cid=Math.random().toString(36).slice(2)}
+const votes=e=>+tallies[e.id]||0;
+function voteBtn(e){if(!voting)return"";const on=mine.has(e.id);return `<button class="vote" data-vote="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t("voteAria")+L(e,"title"))}">${esc(t("vote"))} <span>${votes(e)}</span></button>`}
+async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SBK,Authorization:"Bearer "+SBK},body:JSON.stringify(args)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||r.status);return j}
+async function refresh(){if(!SB||!SBK)return;try{const j=await rpc("get_tallies",{client_id:cid});tallies=j.tallies||{};mine=new Set(j.mine||[]);if(!voting){voting=true;$("#sort").value="votes";$("#sort").options[0].hidden=false}render()}catch(e){}}
+function board(){
+  const b=$("#board");if(!voting||!entries){b.hidden=true;return}b.hidden=false;
+  const top=[...entries].filter(e=>votes(e)>0).sort((a,b)=>votes(b)-votes(a)).slice(0,10),max=top.length?votes(top[0]):1;
+  $("#rows").innerHTML=top.length?top.map((e,i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${esc(L(e,"title"))}</b><div class="bar"><u style="width:${Math.max(4,votes(e)/max*100)}%"></u></div></div>${voteBtn(e)}</div>`).join(""):`<div class="row"><span class="n">–</span><div>${esc(t("noVotes"))}</div></div>`;
+}
 function render(){
   if(!entries){$("#grid").innerHTML=`<div class="empty">${esc(t("loading"))}</div>`;return}
   const q=$("#q").value.trim().toLowerCase(),so=$("#sort").value;
   let list=entries.filter(e=>(tag==="ALL"||(e.tags||[]).includes(tag))&&(!q||[e.title,e.title_en,e.model,e.note,e.note_en,e.url].join(" ").toLowerCase().includes(q)));
   const idx=new Map(entries.map((e,i)=>[e.id,i]));
-  list.sort(so==="slop"?(a,b)=>(b.score||0)-(a.score||0)||idx.get(b.id)-idx.get(a.id):so==="year"?(a,b)=>(b.year||0)-(a.year||0):(a,b)=>idx.get(b.id)-idx.get(a.id));
+  list.sort(so==="votes"?(a,b)=>votes(b)-votes(a)||(b.score||0)-(a.score||0):so==="slop"?(a,b)=>(b.score||0)-(a.score||0)||idx.get(b.id)-idx.get(a.id):so==="year"?(a,b)=>(b.year||0)-(a.year||0):(a,b)=>idx.get(b.id)-idx.get(a.id));
   $("#grid").innerHTML=list.length?list.map(e=>card(e)).join(""):`<div class="empty">${esc(t("empty"))} <a href="#submit">${esc(t("emptyCta"))}</a></div>`;
   const playable=entries.filter(e=>embed(safe(e.url)||"x"));
-  const best=[...playable].sort((a,b)=>(b.score||0)-(a.score||0)||idx.get(a.id)-idx.get(b.id))[0]||entries[0];
-  $("#featured").innerHTML=best?card(best,true):"";
+  const best=[...playable].sort((a,b)=>votes(b)-votes(a)||(b.score||0)-(a.score||0)||idx.get(a.id)-idx.get(b.id))[0]||entries[0];
+  $("#featured").innerHTML=best?card(best,true):"";board();
   $("#nAll").textContent=entries.length;
   $("#nPlay").textContent=playable.length;
   $("#nTags").textContent=new Set(entries.flatMap(e=>e.tags||[])).size;
@@ -204,13 +245,18 @@ document.addEventListener("click",ev=>{
     const ifr=document.createElement("iframe");ifr.src=em.src;ifr.title=L(e,"title");
     ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;
     box.replaceChildren(ifr);return}
+  const v=ev.target.closest("[data-vote]");
+  if(v){const id=v.dataset.vote;document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>b.disabled=true);
+    rpc("cast_vote",{vid:id,client_id:cid}).then(j=>{tallies[id]=j.votes;j.voted?mine.add(id):mine.delete(id);render()})
+      .catch(err=>{alertVote(/too many/.test(err.message)?t("voteLimit"):t("voteFail"));render()});return}
   const c=ev.target.closest("[data-t]");if(c){tag=c.dataset.t;render()}
 });
 $("#lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";try{localStorage.setItem("lang",lang)}catch(e){}chrome();render()});
 $("#q").addEventListener("input",render);
 $("#sort").addEventListener("change",render);
 
-chrome();render();
+function alertVote(m){let n=$("#toast");if(!n){n=document.createElement("div");n.id="toast";n.setAttribute("role","status");n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10153d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:9";document.body.append(n)}n.textContent=m;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>n.hidden=true,3500)}
+chrome();$("#sort").value="new";render();refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
 fetch("videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{entries=Array.isArray(d)?d.filter(e=>e&&e.id&&e.title):[];render()})
  .catch(()=>{$("#grid").innerHTML=`<div class="empty">${esc(t("failed"))}</div>`});
 }
