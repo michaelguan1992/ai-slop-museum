@@ -1,23 +1,5 @@
 [
  {
-  "id": "will-smith-spaghetti",
-  "title": "威尔·史密斯吃意面",
-  "url": "https://knowyourmeme.com/memes/ai-will-smith-eating-spaghetti",
-  "src": "https://en.wikipedia.org/wiki/Will_Smith_Eating_Spaghetti_test",
-  "model": "ModelScope",
-  "year": 2023,
-  "score": 5,
-  "tags": [
-   "吃东西翻车",
-   "融脸变形",
-   "恐怖谷"
-  ],
-  "note": "AI 视频翻车的祖师爷。面条和脸融为一体，后来成了衡量视频模型进步的“意面测试”。原帖在 Reddit，没有可嵌入的官方版本。",
-  "added": "2026-12-13",
-  "title_en": "Will Smith eating spaghetti",
-  "note_en": "The granddaddy of AI video fails. Noodles and face fuse into one, and it became the \"spaghetti test\" for measuring video models. The original was posted on Reddit; there's no embeddable official copy."
- },
- {
   "id": "pepperoni-hug-spot",
   "title": "Pepperoni Hug Spot 披萨广告",
   "url": "https://www.youtube.com/watch?v=qSewd6Iaj6I",
@@ -34,24 +16,6 @@
   "added": "2026-12-13",
   "title_en": "Pepperoni Hug Spot pizza commercial",
   "note_en": "A pizza place that doesn't exist. Customers shove whole slices into their faces, cheese flows like a living thing, and the voiceover is terrifyingly cheerful."
- },
- {
-  "id": "synthetic-summer",
-  "title": "Synthetic Summer 啤酒广告",
-  "url": "https://petapixel.com/2023/05/05/viral-dystopian-beer-commerical-taps-into-our-fear-of-ai/",
-  "src": "https://www.stashmedia.tv/private-island-generates-hilarity-in-ai-beer-ad-synthetic-summer/",
-  "model": "Runway Gen-2",
-  "year": 2023,
-  "score": 4,
-  "tags": [
-   "融脸变形",
-   "物理崩坏",
-   "诡异广告"
-  ],
-  "note": "后院派对，人脸扭曲、啤酒从嘴边流走，最后派对着火了，大家还在笑。",
-  "added": "2026-12-13",
-  "title_en": "Synthetic Summer beer commercial",
-  "note_en": "A backyard party where faces warp, beer pours past mouths, and the party ends up on fire while everyone keeps smiling."
  },
  {
   "id": "luma-gymnast",
@@ -137,40 +101,5 @@
   "added": "2026-12-13",
   "title_en": "Sora gymnast lands in a bucket of mustard",
   "note_en": "The prompt asked for a gymnast landing in a bucket of mustard. Sora's anatomy is cause for concern."
- },
- {
-  "id": "coca-cola-2025",
-  "title": "可口可乐 AI 圣诞广告（2025）",
-  "url": "https://www.techradar.com/ai-platforms-assistants/coca-cola-faces-backlash-again-for-missing-the-spirit-of-the-holidays-with-another-ai-slop-ad",
-  "src": "",
-  "model": "AI 生成",
-  "year": 2025,
-  "score": 3,
-  "tags": [
-   "恐怖谷",
-   "诡异广告"
-  ],
-  "note": "被骂了一年还接着做。动物和卡车依旧塑料感十足。",
-  "added": "2026-12-13",
-  "title_en": "Coca-Cola AI holiday ad (2025)",
-  "note_en": "Roasted for a year and they did it again. The animals and trucks still look like plastic."
- },
- {
-  "id": "mcdonalds-nl-2025",
-  "title": "麦当劳荷兰 AI 圣诞广告",
-  "url": "https://www.nbcnews.com/world/europe/mcdonalds-ai-generated-christmas-advert-social-media-backlash-rcna248590",
-  "src": "https://boingboing.net/2025/12/09/mcdonalds-pulls-ai-slop-christmas-ad.html",
-  "model": "AI 生成",
-  "year": 2025,
-  "score": 4,
-  "tags": [
-   "恐怖谷",
-   "诡异广告",
-   "融脸变形"
-  ],
-  "note": "上线一周就被骂下架，官方视频已删除。剪辑每两秒一跳，人物和场景一直在悄悄变形。",
-  "added": "2026-12-13",
-  "title_en": "McDonald's Netherlands AI Christmas ad",
-  "note_en": "Pulled after a week of backlash; the official video is gone. Cuts every two seconds while people and scenes quietly morph."
  }
 ]
