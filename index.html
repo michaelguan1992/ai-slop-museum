@@ -243,7 +243,7 @@ document.addEventListener("click",ev=>{
   if(f){const e=entries.find(x=>x.id===f.dataset.id),em=e&&embed(e.url);if(!em)return;
     const box=f.parentElement;box.classList.toggle("tall",!!em.tall);
     const ifr=document.createElement("iframe");ifr.src=em.src;ifr.title=L(e,"title");
-    ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;
+    ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;ifr.referrerPolicy="strict-origin-when-cross-origin";
     box.replaceChildren(ifr);return}
   const v=ev.target.closest("[data-vote]");
   if(v){const id=v.dataset.vote;document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>b.disabled=true);
