@@ -532,5 +532,122 @@
   "note": "作者说大约 25% 的 Sora 生成结果会严重崩坏，这里是一些例子。",
   "note_en": "The poster says about 25% of Sora generations glitch badly. Here are some.",
   "added": "2026-12-13"
+ },
+ {
+  "id": "x-2131483662709592168",
+  "title": "让 Astra 做“最 AI 烂片的视频”",
+  "title_en": "Astra asked for \"the most AI-slop video you possibly can\"",
+  "url": "https://x.com/MatthewBerman/status/2131483662709592168",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 5,
+  "tags": [
+   "代码动画翻车",
+   "诡异广告"
+  ],
+  "note": "提示词就一句：做一个你能做到的最 AI 烂片的视频。作者的评价：无可挑剔。",
+  "note_en": "The whole prompt: \"Make the most AI-slop video you possibly can.\" The poster's review: no notes.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2132029989810024646",
+  "title": "一句话生成的 22 秒“科幻大片”",
+  "title_en": "A 22-second \"sci-fi blockbuster\" from one sentence",
+  "url": "https://x.com/HE952700/status/2132029989810024646",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "纯代码生成，用了 22 分钟。作者自己都给“科幻大片”打上了引号。",
+  "note_en": "Pure code, 22 minutes. Even the poster put \"blockbuster\" in scare quotes.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2131593436897648768",
+  "title": "纯代码致敬《哪吒》，拉完了",
+  "title_en": "A pure-code tribute to \"Nezha\": total flop",
+  "url": "https://x.com/xiaokaBuddy/status/2131593436897648768",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 5,
+  "tags": [
+   "代码动画翻车",
+   "恐怖谷"
+  ],
+  "note": "Astra 自己写了 2300 行渲染器，连配乐都用代码合成。结果哪吒和敖丙都戴着像墨镜一样的面罩出场，作者直呼拉完了。",
+  "note_en": "Astra wrote a 2,300-line renderer and even synthesised the score in code. Nezha and Ao Bing show up in what look like sunglasses masks.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2132266853271826511",
+  "title": "10 小时 Ultra 换来的低清拼接视频",
+  "title_en": "10 hours on Ultra for a low-res cut-and-paste video",
+  "url": "https://x.com/wuhao1031/status/2132266853271826511",
+  "src": "",
+  "model": "GPT-6.3 Astra",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "两轮各五小时的 Ultra 额度，最后交出的视频分辨率低得离谱，素材还是从网上东拼西剪来的。",
+  "note_en": "Two five-hour Ultra runs produced a video at absurdly low resolution, stitched from footage pulled off the web.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2096961204430557573",
+  "title": "GPT-6 Astra + Blender，结果被诅咒了",
+  "title_en": "GPT-6 Astra + Blender: cursed result",
+  "url": "https://x.com/Mayz1169/status/2096961204430557573",
+  "src": "",
+  "model": "GPT-6 Astra + Blender",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "代码动画翻车",
+   "融脸变形"
+  ],
+  "note": "作者用 GPT-6 Astra 驱动 Blender，做出来的东西让她自己笑到停不下来。",
+  "note_en": "Driving Blender with GPT-6 Astra produced something so cursed the poster couldn't stop laughing.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2121590382119317906",
+  "title": "同一个打斗提示词，三个模型各翻各的",
+  "title_en": "One fight prompt, three models, three different fails",
+  "url": "https://x.com/YxzRainy/status/2121590382119317906",
+  "src": "",
+  "model": "Omni 1.2 Flash / Seedance 2 Fast / Grok",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "同一个玄幻打斗提示词：谷歌 Omni 整体最拉胯，Seedance 特效拉胯，Grok 打斗一坨。",
+  "note_en": "Same fantasy fight prompt: Google Omni is the worst overall, Seedance's effects collapse, Grok's fighting is a mess.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-1992992025864778085",
+  "title": "武器级的 Sora 烂片",
+  "title_en": "Weapons-grade Sora slop",
+  "url": "https://x.com/venturetwins/status/1992992025864778085",
+  "src": "",
+  "model": "Sora 2",
+  "year": 2025,
+  "score": 4,
+  "tags": [
+   "恐怖谷",
+   "物理崩坏"
+  ],
+  "note": "a16z 的 Justine Moore 精选：Sora 产出的 AI 烂片“杀伤力十足”。",
+  "note_en": "Justine Moore's pick: the AI slop coming out of Sora is \"absolutely lethal\".",
+  "added": "2026-12-14"
  }
 ]
