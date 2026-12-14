@@ -5,123 +5,187 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Museum of AI Slop</title>
 <meta name="description" content="A museum of terrible AI-generated videos: extra fingers, melting faces, broken physics and cursed AI ads. 收集做得很烂的 AI 视频。">
+<meta name="theme-color" content="#1f3b33">
 <meta name="submit-url" content="https://github.com/michaelguan1992/ai-slop-museum/issues/new?template=submit.yml">
 <meta name="supabase-url" content="https://ggdlbdctbblkhiqazezz.supabase.co">
 <meta name="supabase-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdnZGxiZGN0YmJsa2hpcWF6ZXp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDE3ODYsImV4cCI6MjExMjc3Nzc4Nn0.v4FsT_P4PP6OQSX3nymKi5q3Va2B-yhwEvsM_URPASM">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1f33d6,#0d1566);--card:light-dark(#ffffff,#161d52);--cink:light-dark(#10153d,#eef0ff);--mut:light-dark(#5b6290,#a9b0e0);--acc:#ffe14a;--red:#ff3b30;--cy:#21e3ff;--line:light-dark(#dfe2f3,#2a3378);--go:light-dark(#10153d,#ffe14a);--goi:light-dark(#fff,#10153d)}
+/* Concept: a deadpan, very serious museum that hangs AI slop in gilded frames on a deep green gallery wall.
+   Voting = the gallery "red dot" sticker. */
+:root{
+  --wall:#1f3b33;--wall2:#18302a;--back:#10211c;
+  --gilt:#c9a14a;--giltL:#ecd590;--giltD:#7d5d1f;
+  --paper:#fbfaf6;--ink:#1d1b1a;--mut:#6b625c;--rule:#e2ddd3;
+  --dot:#d7262e;--onwall:#eef3f0;--onwallm:#b9cbc3;
+  --serif:"Bodoni Moda","Noto Serif SC",Georgia,serif;
+  --sans:"Archivo","Noto Sans SC",system-ui,sans-serif;
+}
+:lang(zh-CN){--serif:"Noto Serif SC","Bodoni Moda",serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--onwall);font:16px/1.55 var(--sans);overflow-x:clip}
+/* faint vertical wall-paper stripes so the wall reads as a wall, not a flat colour */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 44px,transparent 44px 88px)}
 a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 8px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font:900 18px "Noto Sans SC"}.logo b{color:var(--acc)}
-.btn{font:700 15px "Noto Sans SC";border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--acc);color:#10153d;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
-:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:36px;padding-bottom:44px}
-h1{font:900 clamp(40px,6.4vw,76px)/1.02 "Archivo Black","Noto Sans SC",sans-serif;margin:0 0 18px}
-.gl{text-shadow:3px 0 var(--red),-3px 0 var(--cy)}
-.lede{font-size:18px;max-width:30em;opacity:.92;margin:0 0 24px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
-.stats div{font-size:14px;opacity:.85}.stats b{display:block;font:900 34px "Archivo Black",sans-serif;color:var(--acc)}
-.card{background:var(--card);color:var(--cink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.hero .card{box-shadow:0 18px 50px rgba(0,0,30,.35)}
+.w{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
+:focus-visible{outline:3px solid var(--giltL);outline-offset:3px}
+
+/* top bar */
+header{padding:22px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(236,213,144,.35);padding-bottom:16px}
+.logo{font:600 17px var(--sans);letter-spacing:.01em}
+.logo b{font:italic 500 21px var(--serif)}
+.topr{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 15px var(--sans);border:2px solid var(--gilt);border-radius:2px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--gilt);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:var(--giltL);border-color:var(--giltL)}
+.btn.ghost,.lang{background:transparent;color:var(--onwall);border-color:rgba(236,213,144,.55)}
+.btn.ghost:hover,.lang:hover{border-color:var(--giltL);background:rgba(236,213,144,.08)}
+.lang{font:600 14px var(--sans);border:2px solid;border-radius:2px;padding:8px 14px;min-height:44px;cursor:pointer}
+
+/* hero: exhibition banner on the left, the Top 5 wall on the right */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;padding-top:56px;padding-bottom:72px}
+h1{font:800 clamp(48px,7.4vw,104px)/.95 var(--serif);margin:0 0 28px;letter-spacing:-.02em;color:#fff}
+:lang(zh-CN) h1{font-weight:900;line-height:1.08;letter-spacing:0;font-size:clamp(44px,6.4vw,88px)}
+.lede{font-size:18px;max-width:31em;margin:0 0 14px;color:var(--onwall)}
+.showing{font:italic 500 19px/1.45 var(--serif);color:var(--giltL);max-width:28em;margin:0 0 30px}
+:lang(zh-CN) .showing{font-style:normal;font-weight:700;font-size:17px}
+
+/* frames */
+.frame{position:relative;padding:12px;background:linear-gradient(135deg,var(--giltD),var(--giltL) 22%,var(--gilt) 45%,var(--giltD) 62%,var(--giltL) 82%,var(--giltD));box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 18px 30px -12px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.35);transform:rotate(var(--tilt,0deg))}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(60,40,0,.45);pointer-events:none}
+.mat{position:relative;padding:4px;background:#1a1512;box-shadow:0 0 0 1px rgba(255,235,180,.35)}
 .media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-.media.tall{aspect-ratio:auto;min-height:360px;background:var(--card)}
-.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.media.tall iframe{position:static;height:560px}
 .facade{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:18px}
-.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-.facade .t{font:900 clamp(20px,3vw,36px)/1.1 "Noto Sans SC";text-shadow:4px 0 var(--red),-4px 0 var(--cy);transform:skew(-6deg) rotate(-2deg);position:relative}
-.facade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);z-index:1}
-.play{position:absolute;z-index:2;width:72px;height:72px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.play::after{content:"";border-left:22px solid #10153d;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
-.facade:hover .play,.facade:focus-visible .play{transform:scale(1.08)}
-.chipm{position:absolute;left:12px;bottom:10px;z-index:2;font:700 12px "Noto Sans SC";background:rgba(0,0,0,.55);padding:3px 9px;border-radius:99px}
-.crown{position:absolute;right:12px;top:10px;z-index:2;font:900 13px "Noto Sans SC";background:var(--acc);color:#10153d;padding:3px 10px;border-radius:99px}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.body h3{margin:0 0 4px;font-size:18px;line-height:1.3}
-.meta{font-size:13px;color:var(--mut);margin-bottom:8px}
-.note{margin:0 0 12px;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:light-dark(#eef0ff,#232c70)}
-.slop{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin:auto 0 12px}
-.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--red))}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.links a{font-weight:700;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:99px;border:2px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
-.links a.go{background:var(--go);color:var(--goi);border-color:var(--go)}
-section.band{background:var(--card);color:var(--cink);padding:40px 0 56px}
-h2{font:900 30px/1.15 "Noto Sans SC";margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 20px}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px}
-.chip{flex:none;font:700 14px "Noto Sans SC";border:2px solid var(--line);background:transparent;color:var(--cink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:#fff}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.tools input,.tools select{font:16px "Noto Sans SC";padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--cink);min-height:44px}
-.tools input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
-.grid .card{border:2px solid var(--line)}
-#player{border:0;padding:0;background:var(--card);color:var(--cink);border-radius:18px;width:min(1120px,94vw);max-height:94vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-#player::backdrop{background:rgba(5,8,30,.82)}
-#player .ph{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px}
-#player .ph h3{margin:0;font-size:18px;line-height:1.3;flex:1}
-#player .x{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 22px system-ui;flex:none}
-#player .x:hover,#player .x:focus-visible{background:var(--line)}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.facade .t{font:800 clamp(18px,2.4vw,28px)/1.15 var(--serif);position:relative;text-wrap:balance}
+.play{position:absolute;z-index:2;width:58px;height:58px;border-radius:50%;background:rgba(20,10,8,.62);border:2px solid rgba(255,255,255,.85);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.facade:hover .play,.facade:focus-visible .play,.rt:hover .play,.rt:focus-visible .play{background:var(--dot);border-color:var(--dot)}
+.facade:focus-visible,.rt:focus-visible{outline:3px solid var(--giltL);outline-offset:6px}
+
+/* wall label (placard) */
+.label{background:var(--paper);color:var(--ink);padding:16px 18px 16px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.label h3{font:700 18px/1.3 var(--sans);margin:0 0 2px}
+.by{font:italic 400 15px var(--sans);margin:0}
+:lang(zh-CN) .by{font-style:normal}
+.med{font-size:13px;color:var(--mut);margin:0 0 10px}
+.note{margin:0 0 12px;font-size:15px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;padding:0;list-style:none;font-size:13px;color:var(--mut)}
+.tags li::before{content:"#"}
+.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px;margin-top:auto}
+.sc{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--mut);margin-right:auto}
+.sc i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
+.sc i.on{background:var(--ink)}
+.sc span{margin-right:5px}
+.open{font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:40px;display:inline-flex;align-items:center}
+.open:hover{color:var(--dot)}
+
+/* the red-dot vote */
+.vote{font:700 14px var(--sans);border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 14px 6px 8px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.vote::before{content:"";width:20px;height:20px;border-radius:50%;border:2px dashed var(--dot);box-sizing:border-box}
+.vote:hover::before{border-style:solid}
+.vote[aria-pressed=true]{border-color:var(--dot)}
+.vote[aria-pressed=true]::before{background:var(--dot);border:0;box-shadow:inset -2px -3px 0 rgba(0,0,0,.18);animation:stick .28s ease-out}
+.vote span{font-variant-numeric:tabular-nums}
+.vote:disabled{opacity:.6;cursor:wait}
+@keyframes stick{0%{transform:scale(1.7);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Top 5 */
+.board h2{font:800 clamp(30px,3.4vw,42px)/1.05 var(--serif);margin:0 0 6px;color:#fff}
+.boardhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);color:var(--onwallm)}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 3px rgba(215,38,46,.3);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.board .sub{color:var(--onwallm);margin:0 0 22px;font-size:15px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;border-top:1px solid rgba(236,213,144,.22)}
+.row .n{font:800 26px var(--serif);color:var(--giltL);text-align:center}
+.rt{all:unset;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.rt .frame{padding:5px;--tilt:0deg;box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
+.rt .frame::before{inset:2px}
+.rt .mat{padding:2px}
+.rt b{display:block;font:600 15px/1.3 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.rt small{display:block;font-size:13px;color:var(--onwallm)}
+.rt:hover b{text-decoration:underline}
+.row .vote{background:transparent;color:var(--onwall);border-color:rgba(244,233,226,.55)}
+.row .vote[aria-pressed=true]{border-color:var(--dot)}
+/* #1 hangs big, with its label beside it */
+.row.first{grid-template-columns:minmax(0,1fr);border-top:0;padding:0 0 18px}
+.row.first .n{display:none}
+.row.first .rt{grid-template-columns:minmax(0,1fr);gap:0}
+.row.first .rt .frame{padding:16px;--tilt:-.6deg;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 26px 40px -14px rgba(0,0,0,.65)}
+.row.first .rt .frame::before{inset:8px}
+.row.first .rt .mat{padding:5px}
+.first-label{background:var(--paper);color:var(--ink);padding:14px 16px;margin:-6px 0 0 auto;width:min(360px,88%);position:relative;box-shadow:0 8px 16px -8px rgba(0,0,0,.55);display:grid;gap:10px}
+.first-label .rk{display:block;font:italic 500 15px var(--serif);color:var(--dot);margin-bottom:2px}
+:lang(zh-CN) .first-label .rk{font-style:normal;font-weight:700}
+.first-label b{font:700 18px/1.3 var(--sans);color:var(--ink);white-space:normal}
+.first-label small{color:var(--mut);font-size:13px;display:block}
+.first-label .vote{justify-self:start;background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.first-label .vote[aria-pressed=true]{border-color:var(--dot)}
+
+/* gallery room */
+section.room{background:var(--wall2);padding:64px 0 80px;position:relative;box-shadow:0 -1px 0 rgba(236,213,144,.3)}
+h2{font:800 clamp(34px,4.4vw,54px)/1.05 var(--serif);margin:0 0 10px;color:#fff}
+.sub{color:var(--onwallm);margin:0 0 28px;max-width:40em}
+.filters{display:flex;gap:4px 22px;flex-wrap:wrap;padding:0 0 18px;margin-bottom:22px;border-bottom:1px solid rgba(236,213,144,.25)}
+.chip{all:unset;cursor:pointer;font:500 15px var(--sans);color:var(--onwallm);padding:8px 0;min-height:28px;border-bottom:2px solid transparent}
+.chip small{font-size:12px;margin-left:4px;opacity:.75}
+.chip:hover{color:#fff}
+.chip[aria-pressed=true]{color:#fff;border-bottom-color:var(--gilt)}
+.chip:focus-visible{outline:2px solid var(--giltL);outline-offset:3px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.tools input,.tools select{font:16px var(--sans);padding:10px 14px;border-radius:2px;border:1.5px solid rgba(236,213,144,.45);background:rgba(0,0,0,.18);color:#fff;min-height:44px}
+.tools select option{color:var(--ink);background:var(--paper)}
+.tools input::placeholder{color:var(--onwallm)}
+.tools input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:56px 36px;align-items:start}
+.piece{display:flex;flex-direction:column;gap:18px}
+.piece .label{margin:0 6px;display:flex;flex-direction:column}
+.empty{padding:36px;text-align:center;color:var(--onwallm);border:1.5px dashed rgba(236,213,144,.4);grid-column:1/-1}
+
+/* submit: the back office */
+.office{background:var(--back);padding:64px 0 72px}
+.office .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.steps{list-style:none;margin:0 0 28px;padding:0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid rgba(236,213,144,.22);align-items:baseline}
+.steps li::before{content:counter(s);font:800 30px var(--serif);color:var(--giltL)}
+footer{background:var(--back);padding:0 0 44px;font-size:14px;color:var(--onwallm)}
+footer .w{border-top:1px solid rgba(236,213,144,.22);padding-top:22px}
+footer p{margin:0 0 4px}
+
+/* player */
+#player{border:0;padding:0;background:var(--back);color:var(--onwall);width:min(1120px,94vw);max-height:94vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#player::backdrop{background:rgba(6,16,13,.86)}
+#player .ph{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 22px}
+#player .ph h3{margin:0;font:700 18px/1.3 var(--sans);flex:1;color:#fff}
+#player .x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font:600 22px var(--sans);flex:none;color:#fff}
+#player .x:hover,#player .x:focus-visible{background:rgba(255,255,255,.12)}
 #player .pv{background:#000;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 150px)}
 #player.tall{width:min(560px,94vw)}
-#player.tall .pv{aspect-ratio:auto;height:calc(94vh - 150px);background:var(--card)}
+#player.tall .pv{aspect-ratio:auto;height:calc(94vh - 150px);background:var(--paper)}
 #player .pv iframe{width:100%;height:100%;border:0;display:block}
-#player .pf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 20px 16px}
-#player .pf a{font-weight:700;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;background:var(--go);color:var(--goi)}
-.empty{padding:30px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
-.sec2{padding:44px 0 60px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:22px 0 26px}
-.steps div{border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:16px}
-.steps b{display:block;font:900 28px "Archivo Black",sans-serif;color:var(--acc)}
-footer{padding:26px 0 40px;font-size:14px;opacity:.85}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:26px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.lang{font:700 14px "Noto Sans SC";background:transparent;color:inherit;border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
-.topr{display:flex;gap:10px;flex-wrap:wrap}
-.vote{font:700 14px "Noto Sans SC";border:2px solid var(--red);background:transparent;color:var(--cink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.vote[aria-pressed=true]{background:var(--red);color:#fff}
-.vote:disabled{opacity:.6;cursor:wait}
-.board{background:var(--acc);color:#10153d;border-radius:20px;padding:20px 20px 16px;box-shadow:0 18px 50px rgba(0,0,30,.35)}
-.board h2{font-size:24px}
-.board .sub{color:#10153d;opacity:.8}
-.live{display:inline-flex;align-items:center;gap:8px;font:700 13px "Noto Sans SC";margin-bottom:10px}
-.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.rows{display:grid;gap:6px;list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 8px}
-.row .n{font:900 18px "Archivo Black",sans-serif;text-align:center}
-.row:nth-child(1) .n{color:var(--red)}
-.row b{display:block;line-height:1.3}
-.rt{all:unset;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border-radius:8px}
-.rt:focus-visible{outline:3px solid var(--cy)}
-.rt i{display:block;position:relative;width:64px;height:36px;border-radius:6px;overflow:hidden}
-.rt i img{width:100%;height:100%;object-fit:cover;display:block}
-.row.first{grid-template-columns:30px minmax(0,1fr);padding:10px}
-.row.first .n{font-size:28px;color:var(--red);align-self:start}
-.row.first .rt{grid-template-columns:minmax(0,1fr);gap:8px}
-.row.first .rt i{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;display:grid;place-items:center}
-.row.first .rt i img{position:absolute;inset:0}
-.row.first .rt b{font-size:18px;white-space:normal}
-.row.first .vote{grid-column:2;justify-self:start}
-.row.first .play{width:56px;height:56px;left:50%;top:50%;margin:-28px 0 0 -28px}
-.rt b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rt small{display:block;font-size:12px;color:#5b6290}
-.rt:hover b{text-decoration:underline}
-.row .vote{padding:4px 10px;min-height:34px;font-size:13px}
-.row .bar{margin-top:6px;height:10px}
-.row .vote{color:#10153d}
-.row .vote[aria-pressed=true]{color:#fff}
-.row .cnt{font:900 18px "Archivo Black",sans-serif}
+#player .pf{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:12px 22px 16px}
+#player .pf .vote{background:transparent;color:var(--onwall);border-color:rgba(244,233,226,.55)}
+#player .pf .vote[aria-pressed=true]{border-color:var(--dot)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:12px 18px;font-weight:600;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.4);border-left:6px solid var(--dot)}
 
+@media(max-width:880px){
+  .hero,.office .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero{padding-top:36px}
+  .rt{grid-template-columns:72px minmax(0,1fr)}
+  .first-label{width:auto;margin:-6px 8px 0}
+}
+@media(max-width:520px){
+  .w{padding:0 16px}
+  .row{grid-template-columns:28px minmax(0,1fr)}
+  .row:not(.first) .vote{grid-column:2;justify-self:start}
+  .frame{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -131,19 +195,17 @@ footer{padding:26px 0 40px;font-size:14px;opacity:.85}
   <div>
     <h1 data-i="h1" data-html></h1>
     <p class="lede" data-i="lede"></p>
+    <p class="showing" id="showing"></p>
     <a class="btn" href="#gallery" data-i="enter"></a>
-    <div class="stats"><div><b id="nAll">0</b><span data-i="sAll"></span></div><div><b id="nPlay">0</b><span data-i="sPlay"></span></div><div><b id="nTags">0</b><span data-i="sTags"></span></div></div>
   </div>
   <section class="board" id="board" aria-labelledby="boardH">
-    <div class="live" data-i="live"></div>
-    <h2 id="boardH" data-i="boardH"></h2>
+    <div class="boardhead"><h2 id="boardH" data-i="boardH"></h2><span class="live" data-i="live"></span></div>
     <p class="sub" id="boardSub"></p>
     <ol class="rows" id="rows"></ol>
   </section>
 </div>
 
-
-<section class="band" id="gallery">
+<section class="room" id="gallery">
   <div class="w">
     <h2 data-i="gallery"></h2>
     <p class="sub" data-i="gallerySub"></p>
@@ -156,20 +218,24 @@ footer{padding:26px 0 40px;font-size:14px;opacity:.85}
   </div>
 </section>
 
-<section class="sec2" id="submit">
-  <div class="w">
-    <h2 data-i="submitH"></h2>
-    <p class="sub" style="color:inherit;opacity:.85" data-i="submitSub"></p>
-    <div class="steps">
-      <div><b>1</b><span data-i="st1"></span></div>
-      <div><b>2</b><span data-i="st2"></span></div>
-      <div><b>3</b><span data-i="st3"></span></div>
+<section class="office" id="submit">
+  <div class="w wrap">
+    <div>
+      <h2 data-i="submitH"></h2>
+      <p class="sub" data-i="submitSub"></p>
     </div>
-    <a class="btn" id="submitBtn" href="#" target="_blank" rel="noopener" data-i="submitGo"></a>
+    <div>
+      <ol class="steps">
+        <li data-i="st1"></li>
+        <li data-i="st2"></li>
+        <li data-i="st3"></li>
+      </ol>
+      <a class="btn" id="submitBtn" href="#" target="_blank" rel="noopener" data-i="submitGo"></a>
+    </div>
   </div>
 </section>
 
-<footer class="w"><div data-i="foot1"></div><div style="font-size:13px;opacity:.8" data-i="foot2"></div></footer>
+<footer><div class="w"><p data-i="foot1"></p><p data-i="foot2"></p></div></footer>
 
 <dialog id="player"><div class="ph"><h3 id="pt"></h3><button class="x" id="px" type="button">✕</button></div><div class="pv" id="pv"></div><div class="pf" id="pf"></div></dialog>
 <script>
@@ -178,8 +244,8 @@ const SUBMIT_URL=document.querySelector('meta[name=submit-url]')?.content||"";
 const TAGS=["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码","代码动画翻车","其他"];
 const TAG_EN={"多指怪手":"Extra fingers","融脸变形":"Melting faces","肢体乱飞":"Limb chaos","物理崩坏":"Broken physics","吃东西翻车":"Eating fails","恐怖谷":"Uncanny valley","诡异广告":"Cursed ads","文字乱码":"Garbled text","代码动画翻车":"AI-coded animation","其他":"Other"};
 const T={
- en:{close:"Close",boardH:"Top 5 sloppiest",boardSubNew:"No votes yet, so here are the 5 newest. Vote and the ranking takes over.",sortTime:"By date (newest first)",logo:'Museum of <b>AI Slop</b>',submitTop:"Submit slop",h1:'The finest<br><span class="gl">AI fails</span><br>ever made',lede:"Six fingers, melting faces, spaghetti that phases through mouths, gymnasts who grow extra legs. We collect AI-generated videos so bad you can spot them in one second.",enter:"Enter the gallery",sAll:"pieces in the collection",sPlay:"play right here",sTags:"ways to fail",gallery:"The gallery",gallerySub:"Tap a video to play it here. Every clip is embedded from its original platform, never re-uploaded.",search:"Search titles, models, brands…",sortSlop:"Sloppiest first",all:"All",submitH:"Submit a piece of slop",submitSub:"YouTube, X, TikTok, Bilibili and Vimeo links play directly on this site.",st1:"Open the form below, paste the video link and pick how it fails",st2:"The curator checks it's genuine AI slop",st3:"Once approved, it's on the wall within minutes",submitGo:"Submit on GitHub",submitSoon:"Submissions open soon",foot1:"Museum of AI Slop · All videos belong to their creators; this site only embeds the original players.",foot2:"Slop scores are the curator's opinion. Votes are counted once per network, without storing IP addresses.",loading:"Hauling in the collection…",failed:"Couldn't load the collection. Please refresh.",empty:"Nothing in this category yet.",emptyCta:"Submit one?",unknown:"Unknown model",playHere:"Tap the video to play it here",noEmbed:"The original can't be embedded. Tap to watch it at the source",open:"Open original",press:"Press coverage",slop:"Slop",crown:"Masterpiece",play:"Play: ",lang:"中文",live:"Live",boardSub:"One vote per video per person. Tap again to take your vote back.",vote:"Sloppy!",voteAria:"Vote for ",sortVotes:"Most votes",noVotes:"No votes yet. Be the first to vote below.",voteLimit:"Easy there. You can vote again in a bit.",voteFail:"Vote didn't go through. Try again."},
- zh:{close:"关闭",boardH:"最烂 Top 5",boardSubNew:"还没有人投票，先按最新的 5 部排。一有投票就按票数排。",sortTime:"按时间（新到旧）",logo:'AI <b>烂片</b>博物馆',submitTop:"投稿一部烂片",h1:'人类最好的<br><span class="gl">AI 翻车</span><br>都在这里',lede:"六根手指、融化的脸、穿模的面条、会自己长腿的体操运动员。我们收集网上那些一眼就能看出是 AI 做的、做得很烂的视频。",enter:"开始参观",sAll:"部馆藏",sPlay:"部可直接播放",sTags:"种翻车方式",gallery:"展厅",gallerySub:"点画面直接播放。视频都嵌入自原平台，本站不转存。",search:"搜索标题、模型、品牌…",sortSlop:"最烂优先",all:"全部",submitH:"投稿一部烂片",submitSub:"支持 YouTube、X、TikTok、B站、Vimeo 链接，这些平台的视频可以直接在本站播放。",st1:"点下面的按钮，贴上视频链接，选翻车方式",st2:"馆长审核，确认是真·AI 烂片",st3:"通过后几分钟内自动上墙",submitGo:"去 GitHub 投稿",submitSoon:"投稿通道即将开放",foot1:"AI 烂片博物馆 · 所有视频版权归原作者，本站只嵌入原平台播放器。",foot2:"烂度是馆方主观打分。投票按网络计数，不保存 IP 地址。",loading:"正在搬运馆藏…",failed:"馆藏加载失败，请刷新重试。",empty:"这个分类下还没有馆藏。",emptyCta:"投一部？",unknown:"未知模型",playHere:"点画面直接播放",noEmbed:"原视频无法嵌入，点击跳转观看",open:"原平台打开",press:"相关报道",slop:"烂度",crown:"镇馆之宝",play:"播放：",lang:"English",live:"实时",boardSub:"每人每部只能投一票，再点一次可以撤回。",vote:"烂！",voteAria:"投票给：",sortVotes:"票数最多",noVotes:"还没有人投票，去下面投出第一票吧。",voteLimit:"投得太快了，稍等一会儿再投。",voteFail:"投票没成功，请再试一次。"}
+ en:{close:"Close",boardH:"Top 5 sloppiest",boardSubNew:"No votes yet, so these are the 5 newest. Once people vote, the ranking takes over.",sortTime:"Newest first",logo:'Museum of <b>AI Slop</b>',submitTop:"Submit slop",h1:'The finest<br>AI fails<br>ever made',lede:"Six fingers, melting faces, spaghetti that phases through mouths, gymnasts who grow extra legs. We collect AI-generated videos so bad you can spot them in one second.",showing:(a,p,n)=>`Now showing ${a} works, failing in ${n} different ways.`,enter:"Enter the gallery",gallery:"The gallery",gallerySub:"Tap a frame to play the video. Every clip is embedded from its original platform, never re-uploaded.",search:"Search titles, models, brands",sortSlop:"Sloppiest first",all:"All",submitH:"Donate a piece of slop",submitSub:"Found an AI video that fails in a way people should see? YouTube, X, TikTok, Bilibili and Vimeo links play directly on this site.",st1:"Open the form, paste the video link and pick how it fails.",st2:"The curator checks that it's genuine AI slop.",st3:"Once approved, it goes up on the wall within minutes.",submitGo:"Submit on GitHub",submitSoon:"Submissions open soon",foot1:"Museum of AI Slop. All videos belong to their creators; this site only embeds the original players.",foot2:"Slop scores are the curator's opinion. Votes are counted once per network, without storing IP addresses.",loading:"Hanging the collection…",failed:"The collection didn't load. Refresh the page to try again.",empty:"Nothing hangs in this room yet.",emptyCta:"Submit one",unknown:"Unknown model",medium:"Video, embedded from ",open:"Open original",slop:"Slop",play:"Play: ",lang:"中文",live:"Live",boardSub:"One vote per video per person. Tap again to take your vote back.",vote:"Sloppy!",voteAria:"Vote for ",sortVotes:"Most votes",voteLimit:"Easy there. You can vote again in a bit.",voteFail:"Your vote didn't go through. Try again.",rank1:"Currently the worst in the museum",newest:"Newest arrival"},
+ zh:{close:"关闭",boardH:"最烂 Top 5",boardSubNew:"还没有人投票，先按最新的 5 部排。一有投票就按票数排。",sortTime:"按时间（新到旧）",logo:'AI <b>烂片</b>博物馆',submitTop:"投稿一部烂片",h1:'人类最好的<br>AI 翻车<br>都在这里',lede:"六根手指、融化的脸、穿模的面条、会自己长腿的体操运动员。我们收集网上那些一眼就能看出是 AI 做的、做得很烂的视频。",showing:(a,p,n)=>`现展出 ${a} 件馆藏，共 ${n} 种翻车方式。`,enter:"开始参观",gallery:"展厅",gallerySub:"点画框直接播放。视频都嵌入自原平台，本站不转存。",search:"搜索标题、模型、品牌",sortSlop:"最烂优先",all:"全部",submitH:"捐赠一件烂片",submitSub:"刷到值得让大家看看的 AI 翻车视频？支持 YouTube、X、TikTok、B站、Vimeo 链接，这些平台的视频可以直接在本站播放。",st1:"打开投稿表单，贴上视频链接，选翻车方式。",st2:"馆长审核，确认是真·AI 烂片。",st3:"通过后几分钟内自动上墙。",submitGo:"去 GitHub 投稿",submitSoon:"投稿通道即将开放",foot1:"AI 烂片博物馆。所有视频版权归原作者，本站只嵌入原平台播放器。",foot2:"烂度是馆方主观打分。投票按网络计数，不保存 IP 地址。",loading:"正在挂画…",failed:"馆藏没有加载出来，刷新页面再试一次。",empty:"这个展厅还空着。",emptyCta:"投一部",unknown:"未知模型",medium:"视频，嵌入自 ",open:"原平台打开",slop:"烂度",play:"播放：",lang:"English",live:"实时",boardSub:"每人每部只能投一票，再点一次可以撤回。",vote:"烂！",voteAria:"投票给：",sortVotes:"票数最多",voteLimit:"投得太快了，稍等一会儿再投。",voteFail:"投票没成功，请再试一次。",rank1:"目前全馆最烂",newest:"最新入藏"}
 };
 let lang="en";
 try{const s=localStorage.getItem("lang");if(s==="zh"||s==="en")lang=s}catch(e){}
@@ -207,22 +273,27 @@ function embed(u){
   return null;
 }
 
+// Placeholder colour when a video has no thumbnail: dark, slightly tinted canvas.
+const canvasBg=h=>`background:radial-gradient(circle at 30% 30%,hsl(${h} 35% 30%),hsl(${(h+40)%360} 30% 12%))`;
+// Frames hang a little crooked, the way slop deserves. Deterministic per video.
+const tilt=id=>((hue(id)%7)-3)*.25;
+const byline=e=>`${L(e,"model")||t("unknown")}${e.year?", "+e.year:""}`;
+
 let entries=null,tag="ALL";
-function card(e,big){
-  const h=hue(e.id),url=safe(e.url),src=safe(e.src),em=url&&embed(url),th=safe(e.thumb)||(em&&em.thumb),title=L(e,"title"),note=L(e,"note");
+function frame(e,th,inner){return `<div class="frame" style="--tilt:${tilt(e.id)}deg"><div class="mat"><div class="media">${inner}</div></div></div>`}
+function card(e){
+  const h=hue(e.id),url=safe(e.url),em=url&&embed(url),th=safe(e.thumb)||(em&&em.thumb),title=L(e,"title"),note=L(e,"note");
   const tags=(e.tags||[]).filter(x=>TAGS.includes(x)),sc=Math.max(1,Math.min(5,+e.score||3));
-  const bg=`background:linear-gradient(135deg,hsl(${h} 75% 42%),hsl(${(h+70)%360} 70% 22%))`;
-  const label=`<span class="chipm">${esc(em?em.kind:host(url))} · ${esc(L(e,"model")||t("unknown"))}${e.year?" · "+esc(e.year):""}</span>`;
-  const crown=big?`<span class="crown">${esc(t("crown"))}</span>`:"";
-  const media=em?`<button class="facade" style="${bg}" data-id="${esc(e.id)}" aria-label="${esc(t("play")+title)}">${th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="t">${esc(title)}</span>`}<span class="play"></span>${label}${crown}</button>`
-    :`<a class="facade" style="${bg}" href="${esc(url)}" target="_blank" rel="noopener"><span class="t">${esc(title)}</span>${label}${crown}</a>`;
-  return `<article class="card"><div class="media">${media}</div>
-  <div class="body"><h3>${esc(title)}</h3>
-    <div class="meta">${esc(em?t("playHere"):t("noEmbed"))}</div>
+  const img=th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+  const media=em?`<button class="facade" style="${canvasBg(h)}" data-id="${esc(e.id)}" aria-label="${esc(t("play")+title)}">${th?"":`<span class="t">${esc(title)}</span>`}${img}<span class="play"></span></button>`
+    :`<a class="facade" style="${canvasBg(h)}" href="${esc(url)}" target="_blank" rel="noopener"><span class="t">${esc(title)}</span></a>`;
+  return `<article class="piece">${frame(e,th,media)}
+  <div class="label"><h3>${esc(title)}</h3>
+    <p class="by">${esc(byline(e))}</p>
+    <p class="med">${esc(t("medium")+(em?em.kind:host(url)))}</p>
     ${note?`<p class="note">${esc(note)}</p>`:""}
-    <div class="tags">${tags.map(x=>`<span class="tag">${esc(x==="其他"&&e.other?e.other:tagName(x))}</span>`).join("")}</div>
-    <div class="slop">${esc(t("slop"))}<div class="bar"><u style="width:${sc*20}%"></u></div><b>${sc}/5</b></div>
-    <div class="links">${voteBtn(e)}${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}</div>
+    ${tags.length?`<ul class="tags">${tags.map(x=>`<li>${esc(x==="其他"&&e.other?e.other:tagName(x))}</li>`).join("")}</ul>`:""}
+    <div class="foot"><span class="sc" role="img" aria-label="${esc(t("slop")+" "+sc+"/5")}"><span>${esc(t("slop"))}</span>${[1,2,3,4,5].map(i=>`<i${i<=sc?' class="on"':""}></i>`).join("")}</span>${voteBtn(e)}${url?`<a class="open" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}</div>
   </div></article>`;
 }
 
@@ -240,21 +311,23 @@ const SB=(document.querySelector('meta[name=supabase-url]')?.content||"").replac
 let tallies={},mine=new Set(),voting=false,cid="";
 try{cid=localStorage.getItem("cid")||"";if(!cid){cid=crypto.randomUUID();localStorage.setItem("cid",cid)}}catch(e){cid=Math.random().toString(36).slice(2)}
 const votes=e=>+tallies[e.id]||0;
-function voteBtn(e){if(!voting)return"";const on=mine.has(e.id);return `<button class="vote" data-vote="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t("voteAria")+L(e,"title"))}">${esc(t("vote"))} <span>${votes(e)}</span></button>`}
+function voteBtn(e){if(!voting)return"";const on=mine.has(e.id);return `<button class="vote" type="button" data-vote="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t("voteAria")+L(e,"title"))}">${esc(t("vote"))} <span>${votes(e)}</span></button>`}
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SBK,Authorization:"Bearer "+SBK},body:JSON.stringify(args)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||r.status);return j}
 async function refresh(){if(!SB||!SBK)return;try{const j=await rpc("get_tallies",{client_id:cid});tallies=j.tallies||{};mine=new Set(j.mine||[]);if(!voting){voting=true;$("#sort").value="votes";$("#sort").options[0].hidden=false;render()}else updateVotes()}catch(e){}}
 // Update counts in place so playing videos (and fullscreen) are not torn down.
 function updateVotes(){document.querySelectorAll("[data-vote]").forEach(b=>{const id=b.dataset.vote;b.disabled=false;b.setAttribute("aria-pressed",mine.has(id));const n=b.querySelector("span");if(n)n.textContent=+tallies[id]||0});board()}
 const byTime=(a,b,idx)=>(b.year||0)-(a.year||0)||idx.get(b.id)-idx.get(a.id);
-// Top 10: by votes, ties (and the no-votes case) fall back to newest first.
+// Top 5: by votes, ties (and the no-votes case) fall back to newest first.
 function board(){
   if(!entries)return;const idx=new Map(entries.map((e,i)=>[e.id,i]));
   const top=entries.filter(e=>embed(safe(e.url)||"x")).sort((a,b)=>votes(b)-votes(a)||byTime(a,b,idx)).slice(0,5);
   const any=top.some(e=>votes(e)>0);
   $("#boardSub").textContent=any?t("boardSub"):t("boardSubNew");
-  $("#rows").innerHTML=top.map((e,i)=>{const em=embed(e.url),h=hue(e.id),th=safe(e.thumb)||em.thumb;
-    const bg=`background:linear-gradient(135deg,hsl(${h} 75% 42%),hsl(${(h+70)%360} 70% 22%))`;
-    return `<li class="row${i?"":" first"}"><span class="n">${i+1}</span><button class="rt" type="button" data-play="${esc(e.id)}" aria-label="${esc(t("play")+L(e,"title"))}"><i style="${bg}">${th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${i?"":`<span class="play"></span>`}</i><span><b>${esc(L(e,"title"))}</b><small>${esc(em.kind)} · ${esc(L(e,"model")||t("unknown"))}${e.year?" · "+esc(e.year):""}</small></span></button>${voteBtn(e)}</li>`}).join("");
+  $("#rows").innerHTML=top.map((e,i)=>{const em=embed(e.url),th=safe(e.thumb)||em.thumb,title=L(e,"title");
+    const inner=`<span class="facade" style="${canvasBg(hue(e.id))}">${th?`<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}${i?"":`<span class="play"></span>`}</span>`;
+    const fr=`<span class="frame"><span class="mat" style="display:block"><span class="media" style="display:block">${inner}</span></span></span>`;
+    if(!i)return `<li class="row first"><button class="rt" type="button" data-play="${esc(e.id)}" aria-label="${esc(t("play")+title)}">${fr}</button><div class="first-label"><div><span class="rk">${esc(t(any?"rank1":"newest"))}</span><b>${esc(title)}</b><small>${esc(byline(e))}. ${esc(em.kind)}</small></div>${voteBtn(e)}</div></li>`;
+    return `<li class="row"><span class="n">${i+1}</span><button class="rt" type="button" data-play="${esc(e.id)}" aria-label="${esc(t("play")+title)}">${fr}<span><b>${esc(title)}</b><small>${esc(byline(e))}</small></span></button>${voteBtn(e)}</li>`}).join("");
 }
 function render(){
   if(!entries){$("#grid").innerHTML=`<div class="empty">${esc(t("loading"))}</div>`;return}
@@ -265,11 +338,9 @@ function render(){
   $("#grid").innerHTML=list.length?list.map(e=>card(e)).join(""):`<div class="empty">${esc(t("empty"))} <a href="#submit">${esc(t("emptyCta"))}</a></div>`;
   const playable=entries.filter(e=>embed(safe(e.url)||"x"));
   board();
-  $("#nAll").textContent=entries.length;
-  $("#nPlay").textContent=playable.length;
-  $("#nTags").textContent=new Set(entries.flatMap(e=>e.tags||[])).size;
+  $("#showing").textContent=t("showing")(entries.length,playable.length,new Set(entries.flatMap(e=>e.tags||[])).size);
   const counts={};entries.forEach(e=>(e.tags||[]).forEach(x=>counts[x]=(counts[x]||0)+1));
-  $("#filters").innerHTML=["ALL",...TAGS].map(x=>`<button class="chip" aria-pressed="${x===tag}" data-t="${esc(x)}">${esc(x==="ALL"?t("all"):tagName(x))} ${x==="ALL"?entries.length:(counts[x]||0)}</button>`).join("");
+  $("#filters").innerHTML=["ALL",...TAGS].filter(x=>x==="ALL"||counts[x]||x===tag).map(x=>`<button class="chip" type="button" aria-pressed="${x===tag}" data-t="${esc(x)}">${esc(x==="ALL"?t("all"):tagName(x))}<small>${x==="ALL"?entries.length:(counts[x]||0)}</small></button>`).join("");
 }
 
 // One modal player for every platform, so videos are always big enough to watch.
@@ -280,7 +351,7 @@ function openPlayer(e){const em=embed(e.url);if(!em)return;
   const ifr=document.createElement("iframe");ifr.src=em.src;ifr.title=L(e,"title");
   ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;ifr.referrerPolicy="strict-origin-when-cross-origin";
   $("#pv").replaceChildren(ifr);
-  $("#pf").innerHTML=voteBtn(e)+`<a href="${esc(safe(e.url))}" target="_blank" rel="noopener">${esc(t("open"))}</a>`;
+  $("#pf").innerHTML=voteBtn(e)+`<a class="open" href="${esc(safe(e.url))}" target="_blank" rel="noopener">${esc(t("open"))}</a>`;
   dlg.showModal()}
 dlg.addEventListener("close",()=>{$("#pv").replaceChildren();delete dlg.dataset.id});
 dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});
@@ -299,7 +370,7 @@ $("#lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";try{localSto
 $("#q").addEventListener("input",render);
 $("#sort").addEventListener("change",render);
 
-function alertVote(m){let n=$("#toast");if(!n){n=document.createElement("div");n.id="toast";n.setAttribute("role","status");n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10153d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:9";document.body.append(n)}n.textContent=m;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>n.hidden=true,3500)}
+function alertVote(m){let n=$("#toast");if(!n){n=document.createElement("div");n.id="toast";n.setAttribute("role","status");document.body.append(n)}n.textContent=m;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>n.hidden=true,3500)}
 chrome();$("#sort").value="time";render();refresh();setInterval(()=>{if(!document.hidden&&!document.fullscreenElement)refresh()},15000);
 fetch("videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{entries=Array.isArray(d)?d.filter(e=>e&&e.id&&e.title):[];render()})
  .catch(()=>{$("#grid").innerHTML=`<div class="empty">${esc(t("failed"))}</div>`});
