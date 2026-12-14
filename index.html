@@ -215,7 +215,9 @@ try{cid=localStorage.getItem("cid")||"";if(!cid){cid=crypto.randomUUID();localSt
 const votes=e=>+tallies[e.id]||0;
 function voteBtn(e){if(!voting)return"";const on=mine.has(e.id);return `<button class="vote" data-vote="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t("voteAria")+L(e,"title"))}">${esc(t("vote"))} <span>${votes(e)}</span></button>`}
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SBK,Authorization:"Bearer "+SBK},body:JSON.stringify(args)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||r.status);return j}
-async function refresh(){if(!SB||!SBK)return;try{const j=await rpc("get_tallies",{client_id:cid});tallies=j.tallies||{};mine=new Set(j.mine||[]);if(!voting){voting=true;$("#sort").value="votes";$("#sort").options[0].hidden=false}render()}catch(e){}}
+async function refresh(){if(!SB||!SBK)return;try{const j=await rpc("get_tallies",{client_id:cid});tallies=j.tallies||{};mine=new Set(j.mine||[]);if(!voting){voting=true;$("#sort").value="votes";$("#sort").options[0].hidden=false;render()}else updateVotes()}catch(e){}}
+// Update counts in place so playing videos (and fullscreen) are not torn down.
+function updateVotes(){document.querySelectorAll("[data-vote]").forEach(b=>{const id=b.dataset.vote;b.disabled=false;b.setAttribute("aria-pressed",mine.has(id));const n=b.querySelector("span");if(n)n.textContent=+tallies[id]||0});board()}
 function board(){
   const b=$("#board");if(!voting||!entries){b.hidden=true;return}b.hidden=false;
   const top=[...entries].filter(e=>votes(e)>0).sort((a,b)=>votes(b)-votes(a)).slice(0,10),max=top.length?votes(top[0]):1;
@@ -247,8 +249,8 @@ document.addEventListener("click",ev=>{
     box.replaceChildren(ifr);return}
   const v=ev.target.closest("[data-vote]");
   if(v){const id=v.dataset.vote;document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>b.disabled=true);
-    rpc("cast_vote",{vid:id,client_id:cid}).then(j=>{tallies[id]=j.votes;j.voted?mine.add(id):mine.delete(id);render()})
-      .catch(err=>{alertVote(/too many/.test(err.message)?t("voteLimit"):t("voteFail"));render()});return}
+    rpc("cast_vote",{vid:id,client_id:cid}).then(j=>{tallies[id]=j.votes;j.voted?mine.add(id):mine.delete(id);updateVotes()})
+      .catch(err=>{alertVote(/too many/.test(err.message)?t("voteLimit"):t("voteFail"));updateVotes()});return}
   const c=ev.target.closest("[data-t]");if(c){tag=c.dataset.t;render()}
 });
 $("#lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";try{localStorage.setItem("lang",lang)}catch(e){}chrome();render()});
@@ -256,7 +258,7 @@ $("#q").addEventListener("input",render);
 $("#sort").addEventListener("change",render);
 
 function alertVote(m){let n=$("#toast");if(!n){n=document.createElement("div");n.id="toast";n.setAttribute("role","status");n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10153d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:9";document.body.append(n)}n.textContent=m;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>n.hidden=true,3500)}
-chrome();$("#sort").value="new";render();refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
+chrome();$("#sort").value="new";render();refresh();setInterval(()=>{if(!document.hidden&&!document.fullscreenElement)refresh()},15000);
 fetch("videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{entries=Array.isArray(d)?d.filter(e=>e&&e.id&&e.title):[];render()})
  .catch(()=>{$("#grid").innerHTML=`<div class="empty">${esc(t("failed"))}</div>`});
 }
