@@ -715,5 +715,426 @@
   "note": "想要金庸武侠的感觉，结果作者自己笑到骂人，说像第一代 AI 漫剧。",
   "note_en": "Asked for the feel of a Jin Yong wuxia epic; the poster laughed and said it looks like first-generation AI comics.",
   "added": "2026-12-14"
+ },
+ {
+  "id": "yt-_b6cOiXjUgs",
+  "title": "Roblox 梗图丢进 Luma 之后",
+  "title_en": "Roblox memes run through Luma Dream Machine",
+  "url": "https://www.youtube.com/watch?v=_b6cOiXjUgs",
+  "src": "",
+  "model": "Luma Dream Machine",
+  "year": 2024,
+  "score": 4,
+  "tags": [
+   "融脸变形",
+   "物理崩坏"
+  ],
+  "note": "把 Roblox 梗图喂给 Luma 让它动起来，方块小人当场融化变形。",
+  "note_en": "Roblox meme images fed to Luma; the blocky characters melt and morph on the spot.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "yt-O9z-TgUCTo4",
+  "title": "Roblox 梗图被海螺 AI 附身",
+  "title_en": "Roblox memes haunted by Hailuo AI",
+  "url": "https://www.youtube.com/watch?v=O9z-TgUCTo4",
+  "src": "",
+  "model": "海螺 Hailuo",
+  "year": 2024,
+  "score": 4,
+  "tags": [
+   "恐怖谷",
+   "融脸变形"
+  ],
+  "note": "同一位作者换海螺来做，52 万播放，越动越诡异。",
+  "note_en": "Same creator, now with Hailuo. 528k views, and it gets creepier the more it moves.",
+  "added": "2026-12-14",
+  "model_en": "Hailuo"
+ },
+ {
+  "id": "yt-QO8VXljyJ-I",
+  "title": "这些 Seedance 2 视频太蠢了",
+  "title_en": "These AI videos are stupid (Seedance 2)",
+  "url": "https://www.youtube.com/watch?v=QO8VXljyJ-I",
+  "src": "",
+  "model": "Seedance 2.0",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "Dan Dingle 拿 Seedance 2 乱出题，74 万播放的翻车合集。",
+  "note_en": "Dan Dingle throws absurd prompts at Seedance 2. A 747k-view pile of fails.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "yt-4yZ25JGh3gs",
+  "title": "把 Veo 3 往死里折腾",
+  "title_en": "Abusing Veo 3",
+  "url": "https://www.youtube.com/watch?v=4yZ25JGh3gs",
+  "src": "",
+  "model": "Veo 3",
+  "year": 2025,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "诡异广告"
+  ],
+  "note": "同一位作者专门找 Veo 3 的漏洞，110 万播放。",
+  "note_en": "The same creator pokes every weak spot of Veo 3. 1.1M views.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "yt-tVh9aMXW7-o",
+  "title": "AI 玩脱了，而且很好笑（合集）",
+  "title_en": "AI has gone too far, and it's hilarious (compilation)",
+  "url": "https://www.youtube.com/watch?v=tVh9aMXW7-o",
+  "src": "",
+  "model": "多种模型",
+  "year": 2025,
+  "score": 3,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "86 万播放的 AI 视频翻车合集。",
+  "note_en": "An 863k-view compilation of AI video fails.",
+  "added": "2026-12-14",
+  "model_en": "Various"
+ },
+ {
+  "id": "yt-PBs91FtQVVM",
+  "title": "AI 视频彻底陷入混乱（Sora 2 等）",
+  "title_en": "AI has descended into pure mayhem (Sora 2 and more)",
+  "url": "https://www.youtube.com/watch?v=PBs91FtQVVM",
+  "src": "",
+  "model": "Sora 2 等",
+  "year": 2025,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "恐怖谷"
+  ],
+  "note": "Sora 2 时代的离谱 AI 视频大串烧。",
+  "note_en": "A run of unhinged clips from the Sora 2 era.",
+  "added": "2026-12-14",
+  "model_en": "Sora 2 and others"
+ },
+ {
+  "id": "yt-CnyJ-BidzIg",
+  "title": "AI 跳水锦标赛",
+  "title_en": "When AI tries diving",
+  "url": "https://www.youtube.com/watch?v=CnyJ-BidzIg",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2025,
+  "score": 5,
+  "tags": [
+   "肢体乱飞",
+   "物理崩坏"
+  ],
+  "note": "AI 生成的跳水比赛，身体在空中乱拧，入水更离谱。100 万播放。",
+  "note_en": "AI-generated diving: bodies twist mid-air and the entries make even less sense. 1M views.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "yt-MrW7QE3dkB0",
+  "title": "我试着在 Blender 里用 AI，看吐了",
+  "title_en": "I tried using AI in Blender. I feel disgusted.",
+  "url": "https://www.youtube.com/watch?v=MrW7QE3dkB0",
+  "src": "",
+  "model": "AI + Blender",
+  "year": 2025,
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "3D 作者亲测让 AI 在 Blender 里建模，结果让人看不下去。",
+  "note_en": "A 3D artist tries AI tools inside Blender, and the results are hard to watch.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "yt-Q5SpBD-vXF4",
+  "title": "我们测了一个被诅咒的 AI 视频生成器",
+  "title_en": "We tested a cursed AI video generator",
+  "url": "https://www.youtube.com/watch?v=Q5SpBD-vXF4",
+  "src": "",
+  "model": "AI 视频生成器",
+  "year": 2025,
+  "score": 3,
+  "tags": [
+   "恐怖谷",
+   "融脸变形"
+  ],
+  "note": "两位主播实测一个很烂的 AI 视频生成器，边看边崩溃。",
+  "note_en": "Two hosts test a terrible AI video generator and lose it watching the output.",
+  "added": "2026-12-14",
+  "model_en": "AI video generator"
+ },
+ {
+  "id": "bili-BV1AShE66E61",
+  "title": "当我试图驯服 AI 做视频（058集）",
+  "title_en": "Trying to tame AI video, ep. 58",
+  "url": "https://www.bilibili.com/video/BV1AShE66E61/",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "布丁不太行的系列，每集约 400 万播放，专拍 AI 不听话的样子。",
+  "note_en": "A Bilibili series by 布丁不太行, about 4M views per episode, all about AI refusing to cooperate.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "bili-BV1ZdbP6HEkk",
+  "title": "当我试图驯服 AI 做视频（053集）",
+  "title_en": "Trying to tame AI video, ep. 53",
+  "url": "https://www.bilibili.com/video/BV1ZdbP6HEkk/",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "同一系列的第 53 集，AI 又一次理解歪了。",
+  "note_en": "Episode 53 of the same series. The AI misreads the brief again.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "bili-BV1w18J6uESe",
+  "title": "当我试图驯服 AI 做视频（048集）",
+  "title_en": "Trying to tame AI video, ep. 48",
+  "url": "https://www.bilibili.com/video/BV1w18J6uESe/",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "同一系列第 48 集。",
+  "note_en": "Episode 48 of the same series.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "bili-BV1CxyszqEWR",
+  "title": "说好的 AI 一键生成 3D，额度烧完只生成了一坨",
+  "title_en": "Promised one-click AI 3D, burned all my credits on a blob",
+  "url": "https://www.bilibili.com/video/BV1CxyszqEWR/",
+  "src": "",
+  "model": "AI 3D 生成",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "UP 主把额度烧光，换来一坨看不出是什么的模型。",
+  "note_en": "The creator burned through every credit and got a shapeless lump.",
+  "added": "2026-12-14",
+  "model_en": "AI 3D generator"
+ },
+ {
+  "id": "bili-BV186bK63Ewu",
+  "title": "GPT-6 建模实测，手办翻车",
+  "title_en": "GPT-6 3D modelling test: the figurine flops",
+  "url": "https://www.bilibili.com/video/BV186bK63Ewu/",
+  "src": "",
+  "model": "GPT-6",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "代码动画翻车"
+  ],
+  "note": "CG快报实测 GPT-6 写代码建模，手办做出来走样。",
+  "note_en": "CG快报 tests GPT-6 writing code to model a figurine, and it comes out wrong.",
+  "added": "2026-12-14"
+ },
+ {
+  "id": "x-2120043732431233446",
+  "title": "我的出租车到了",
+  "title_en": "My taxi is here",
+  "url": "https://x.com/AIslop_/status/2120043732431233446",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "其他"
+  ],
+  "note": "上班族深夜招手，开过来的是一只巨型三花猫。10 万多赞，600 万播放。",
+  "note_en": "A salaryman hails a cab at night and a giant calico cat pulls up. 107K likes, 6M views.",
+  "added": "2026-12-14",
+  "model_en": "AI video model",
+  "other": "离谱设定"
+ },
+ {
+  "id": "x-2093375639227146445",
+  "title": "猫猫上台跟大力士互扇",
+  "title_en": "Cat vs strongman slap fight",
+  "url": "https://x.com/AIslop_/status/2093375639227146445",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏"
+  ],
+  "note": "拍击大赛擂台上，一只白猫和壮汉对扇。250 万播放。",
+  "note_en": "A white cat squares off against a strongman at a slap-fighting event. 2.5M views.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-2131269150437720248",
+  "title": "穿小鸡服的猫在鸡窝里",
+  "title_en": "Kitten in a chick costume in the hen house",
+  "url": "https://x.com/AIslop_/status/2131269150437720248",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "恐怖谷"
+  ],
+  "note": "一只穿小鸡服的橘猫混在鸡窝里，旁边的母鸡也不太对劲。",
+  "note_en": "A ginger kitten in a chick costume sits in a hen house, and the hen next to it looks off too.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-2128592951354052923",
+  "title": "猪王降临：AI 手游广告",
+  "title_en": "Pig King descends: an AI mobile-game ad",
+  "url": "https://x.com/AIslop_/status/2128592951354052923",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "诡异广告",
+   "文字乱码"
+  ],
+  "note": "一张戴王冠的猪脸撑起整支日系手游广告，满屏金光大字。",
+  "note_en": "A crowned pig face fronts a whole Japanese-style gacha ad, wall-to-wall gold text.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-2086833880615530823",
+  "title": "大肚子猩猩跳舞",
+  "title_en": "Big-bellied gorilla dance",
+  "url": "https://x.com/AIslop_/status/2086833880615530823",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "物理崩坏"
+  ],
+  "note": "一只肚子鼓成气球的大猩猩在原地扭。",
+  "note_en": "A gorilla with a balloon-like belly wiggles on the spot.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-2031653651585053130",
+  "title": "芈月挤石油",
+  "title_en": "Mi Yue squeezes oil",
+  "url": "https://x.com/xiyue1123_1/status/2031653651585053130",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "其他"
+  ],
+  "note": "把谐音梗直接拍出来：古装美人在油田里徒手挤油管。88 万播放。",
+  "note_en": "A pun taken literally: a woman in period costume squeezes an oil pipeline by hand. 883K views.",
+  "added": "2026-12-14",
+  "model_en": "AI video model",
+  "other": "谐音梗具象化"
+ },
+ {
+  "id": "x-2025438400015438240",
+  "title": "小时候的离谱错题被 AI 拍出来了",
+  "title_en": "AI acts out our worst childhood test answers",
+  "url": "https://x.com/aidashutiaozi/status/2025438400015438240",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "其他",
+   "恐怖谷"
+  ],
+  "note": "把小学离谱错题照字面意思生成视频，作者说太阴间了。",
+  "note_en": "Absurd school-test wrong answers turned literally into video. The poster calls it hellish.",
+  "added": "2026-12-14",
+  "model_en": "AI video model",
+  "other": "错题具象化"
+ },
+ {
+  "id": "x-2127768757112385989",
+  "title": "伏地魔：求你们别再天下第一好了",
+  "title_en": "Voldemort begs the AI to stop",
+  "url": "https://x.com/liyue_ai/status/2127768757112385989",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "融脸变形"
+  ],
+  "note": "抖音上流传的 AI 伏地魔视频，越拍越离谱。",
+  "note_en": "An AI Voldemort clip from Douyin that gets sillier as it goes.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-1992379640229560529",
+  "title": "猫猫团子摆在砧板上",
+  "title_en": "Cat dumplings on a cutting board",
+  "url": "https://x.com/paularambles/status/1992379640229560529",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2025,
+  "score": 3,
+  "tags": [
+   "物理崩坏"
+  ],
+  "note": "三只猫被做成了圆滚滚的团子，整整齐齐摆在砧板上。1.8 万赞。",
+  "note_en": "Three cats rendered as round dumplings lined up on a cutting board. 18K likes.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
+ },
+ {
+  "id": "x-2128675568845807788",
+  "title": "TikTok 上的 AI 短剧",
+  "title_en": "AI slop drama from TikTok",
+  "url": "https://x.com/CannoliCount/status/2128675568845807788",
+  "src": "",
+  "model": "AI 视频模型",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "物理崩坏",
+   "恐怖谷"
+  ],
+  "note": "转录自 TikTok 的 AI 短剧片段，作者说听完魔性台词停不下来。",
+  "note_en": "A screen recording of an AI short drama from TikTok; the poster can't stop repeating its lines.",
+  "added": "2026-12-14",
+  "model_en": "AI video model"
  }
 ]
