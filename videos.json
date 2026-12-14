@@ -840,22 +840,6 @@
   "model_en": "AI video model"
  },
  {
-  "id": "yt-MrW7QE3dkB0",
-  "title": "我试着在 Blender 里用 AI，看吐了",
-  "title_en": "I tried using AI in Blender. I feel disgusted.",
-  "url": "https://www.youtube.com/watch?v=MrW7QE3dkB0",
-  "src": "",
-  "model": "AI + Blender",
-  "year": 2025,
-  "score": 4,
-  "tags": [
-   "代码动画翻车"
-  ],
-  "note": "3D 作者亲测让 AI 在 Blender 里建模，结果让人看不下去。",
-  "note_en": "A 3D artist tries AI tools inside Blender, and the results are hard to watch.",
-  "added": "2026-12-14"
- },
- {
   "id": "yt-Q5SpBD-vXF4",
   "title": "我们测了一个被诅咒的 AI 视频生成器",
   "title_en": "We tested a cursed AI video generator",
