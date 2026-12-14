@@ -195,7 +195,7 @@ function card(e,big){
     ${note?`<p class="note">${esc(note)}</p>`:""}
     <div class="tags">${tags.map(x=>`<span class="tag">${esc(x==="其他"&&e.other?e.other:tagName(x))}</span>`).join("")}</div>
     <div class="slop">${esc(t("slop"))}<div class="bar"><u style="width:${sc*20}%"></u></div><b>${sc}/5</b></div>
-    <div class="links">${voteBtn(e)}${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}${src&&src!==url?`<a href="${esc(src)}" target="_blank" rel="noopener">${esc(t("press"))}</a>`:""}</div>
+    <div class="links">${voteBtn(e)}${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>`:""}</div>
   </div></article>`;
 }
 
