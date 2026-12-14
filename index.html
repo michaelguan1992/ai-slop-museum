@@ -65,6 +65,7 @@ h2{font:900 30px/1.15 "Noto Sans SC";margin:0 0 6px}
 .tools input{flex:1 1 220px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
 .grid .card{border:2px solid var(--line)}
+.grid .card.wide{grid-column:1/-1}
 .empty{padding:30px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
 .sec2{padding:44px 0 60px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:22px 0 26px}
@@ -246,7 +247,10 @@ document.addEventListener("click",ev=>{
     const box=f.parentElement;box.classList.toggle("tall",!!em.tall);
     const ifr=document.createElement("iframe");ifr.src=em.src;ifr.title=L(e,"title");
     ifr.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";ifr.allowFullscreen=true;ifr.referrerPolicy="strict-origin-when-cross-origin";
-    box.replaceChildren(ifr);return}
+    box.replaceChildren(ifr);
+    // Bilibili hides its control bar (speed, quality, fullscreen) in small players, so give it the full row.
+    if(em.kind==="Bilibili"){const c=box.closest(".grid .card");if(c){c.classList.add("wide");c.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+    return}
   const v=ev.target.closest("[data-vote]");
   if(v){const id=v.dataset.vote;document.querySelectorAll(`[data-vote="${CSS.escape(id)}"]`).forEach(b=>b.disabled=true);
     rpc("cast_vote",{vid:id,client_id:cid}).then(j=>{tallies[id]=j.votes;j.voted?mine.add(id):mine.delete(id);updateVotes()})
