@@ -945,22 +945,6 @@
   "model_en": "AI 3D generator"
  },
  {
-  "id": "bili-BV186bK63Ewu",
-  "title": "GPT-6 建模实测，手办翻车",
-  "title_en": "GPT-6 3D modelling test: the figurine flops",
-  "url": "https://www.bilibili.com/video/BV186bK63Ewu/",
-  "src": "",
-  "model": "GPT-6",
-  "year": 2026,
-  "score": 3,
-  "tags": [
-   "代码动画翻车"
-  ],
-  "note": "CG快报实测 GPT-6 写代码建模，手办做出来走样。",
-  "note_en": "CG快报 tests GPT-6 writing code to model a figurine, and it comes out wrong.",
-  "added": "2026-12-14"
- },
- {
   "id": "x-2120043732431233446",
   "title": "我的出租车到了",
   "title_en": "My taxi is here",
