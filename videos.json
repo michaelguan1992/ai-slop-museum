@@ -928,23 +928,6 @@
   "model_en": "AI video model"
  },
  {
-  "id": "bili-BV1CxyszqEWR",
-  "title": "说好的 AI 一键生成 3D，额度烧完只生成了一坨",
-  "title_en": "Promised one-click AI 3D, burned all my credits on a blob",
-  "url": "https://www.bilibili.com/video/BV1CxyszqEWR/",
-  "src": "",
-  "model": "AI 3D 生成",
-  "year": 2026,
-  "score": 4,
-  "tags": [
-   "代码动画翻车"
-  ],
-  "note": "UP 主把额度烧光，换来一坨看不出是什么的模型。",
-  "note_en": "The creator burned through every credit and got a shapeless lump.",
-  "added": "2026-12-14",
-  "model_en": "AI 3D generator"
- },
- {
   "id": "x-2120043732431233446",
   "title": "我的出租车到了",
   "title_en": "My taxi is here",
