@@ -3,7 +3,7 @@
 const fs = require("fs");
 const num = process.argv[2];
 const body = process.env.ISSUE_BODY || "";
-const TAGS = ["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码","代码动画翻车"];
+const TAGS = ["多指怪手","融脸变形","肢体乱飞","物理崩坏","吃东西翻车","恐怖谷","诡异广告","文字乱码","代码动画翻车","其他"];
 
 // Issue forms render as "### Label\n\nvalue" blocks
 const sections = {};
@@ -34,6 +34,8 @@ if (!embeddable(url)) {
   process.exit(0);
 }
 const tags = TAGS.filter(t => new RegExp("- \\[[xX]\\] .*" + t).test(pick("翻车方式")));
+const other = pick("其他翻车方式").replace(/\s+/g, " ").trim().slice(0, 30);
+if (other && !tags.includes("其他")) tags.push("其他");
 const year = parseInt(pick("年份"), 10);
 const entry = {
   id: "issue-" + num,
@@ -45,6 +47,7 @@ const entry = {
   score: Math.min(5, Math.max(1, parseInt(pick("烂度"), 10) || 3)),
   tags,
   note: pick("烂在哪").slice(0, 300),
+  other,
   added: new Date().toISOString().slice(0, 10),
 };
 const file = "videos.json";

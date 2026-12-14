@@ -49,6 +49,13 @@ body:
         - label: Cursed ads / 诡异广告
         - label: Garbled text / 文字乱码
         - label: AI-coded animation (Blender, code) / 代码动画翻车
+        - label: Other / 其他
+  - type: input
+    id: other
+    attributes:
+      label: Other failure type / 其他翻车方式
+      description: If none of the above fit, describe it in a few words / 上面都不合适的话，用几个字描述
+      placeholder: e.g. objects pass through walls / 比如：东西穿墙
   - type: textarea
     id: note
     attributes:
