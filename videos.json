@@ -1089,5 +1089,60 @@
   "added": "2026-12-14",
   "model_en": "AI video model",
   "thumb": "https://pbs.twimg.com/amplify_video_thumb/2128675543495172096/img/sko8O9nac-o6FoVX.jpg"
+ },
+ {
+  "id": "x-2134089277692838206",
+  "title": "“千万别开盒自己”：人体拼装事故",
+  "title_en": "\"Never dox yourself\": a body-assembly accident",
+  "url": "https://x.com/tetsuoai/status/2134089277692838206",
+  "src": "https://agihunt.info/en/p/1a28bcc49fad825f4c208ba549e",
+  "model": "未知",
+  "model_en": "Unknown",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "多指怪手",
+   "肢体乱飞",
+   "恐怖谷"
+  ],
+  "note": "手直接长成了机械假肢，身体比例全乱，还出现了人套着人的画面。",
+  "note_en": "Hands turn into mechanical prosthetics, body proportions fall apart, and people appear nested inside other people.",
+  "added": "2026-12-21",
+  "thumb": "https://pbs.twimg.com/media/HZ3OyJxbQAA_WSf.jpg"
+ },
+ {
+  "id": "x-2134093033716981858",
+  "title": "“绿人侧手翻”测试",
+  "title_en": "The \"green person cartwheel\" test",
+  "url": "https://x.com/JonathanJarvis/status/2134093033716981858",
+  "src": "https://aicrier.com/post/c0h8pryi9f08uuuau1q9",
+  "model": "多家视频模型 / Meta Muse Video 2",
+  "model_en": "Several video models / Meta Muse Video 2",
+  "year": 2026,
+  "score": 3,
+  "tags": [
+   "肢体乱飞",
+   "物理崩坏"
+  ],
+  "note": "同一句“绿人做侧手翻”喂给各家模型：旧模型扭胯折背就是翻不过去，Meta Muse 终于翻过去了，却多转了一圈。",
+  "note_en": "One prompt, \"a green person doing a cartwheel\", across video models: older ones twist the hips and fold the spine without ever getting over; Meta Muse finally makes it, then spins an extra turn.",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "x-2132295865163563422",
+  "title": "超市货架多米诺倒塌",
+  "title_en": "Supermarket shelves fall like dominoes",
+  "url": "https://x.com/Queni186/status/2132295865163563422",
+  "src": "https://www.yahoo.com/news/science/articles/fact-check-fake-video-shows-031612313.html",
+  "model": "OpenAI 的工具（SynthID 检出，具体模型不明）",
+  "model_en": "An OpenAI tool (per SynthID; exact model unknown)",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏"
+  ],
+  "note": "货架像海浪一样一排排倒下，直接穿过推着车的顾客，人和车都没事。事实核查判定为 AI 生成。",
+  "note_en": "Shelves topple row after row like a wave and pass straight through a shopper with a cart, who stays untouched. Fact-checkers ruled it AI-generated.",
+  "added": "2026-12-21"
  }
 ]
