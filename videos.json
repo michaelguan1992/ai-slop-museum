@@ -1091,26 +1091,6 @@
   "thumb": "https://pbs.twimg.com/amplify_video_thumb/2128675543495172096/img/sko8O9nac-o6FoVX.jpg"
  },
  {
-  "id": "x-2134089277692838206",
-  "title": "“千万别开盒自己”：人体拼装事故",
-  "title_en": "\"Never dox yourself\": a body-assembly accident",
-  "url": "https://x.com/tetsuoai/status/2134089277692838206",
-  "src": "https://agihunt.info/en/p/1a28bcc49fad825f4c208ba549e",
-  "model": "未知",
-  "model_en": "Unknown",
-  "year": 2026,
-  "score": 4,
-  "tags": [
-   "多指怪手",
-   "肢体乱飞",
-   "恐怖谷"
-  ],
-  "note": "手直接长成了机械假肢，身体比例全乱，还出现了人套着人的画面。",
-  "note_en": "Hands turn into mechanical prosthetics, body proportions fall apart, and people appear nested inside other people.",
-  "added": "2026-12-21",
-  "thumb": "https://pbs.twimg.com/media/HZ3OyJxbQAA_WSf.jpg"
- },
- {
   "id": "x-2134093033716981858",
   "title": "“绿人侧手翻”测试",
   "title_en": "The \"green person cartwheel\" test",
@@ -1126,7 +1106,8 @@
   ],
   "note": "同一句“绿人做侧手翻”喂给各家模型：旧模型扭胯折背就是翻不过去，Meta Muse 终于翻过去了，却多转了一圈。",
   "note_en": "One prompt, \"a green person doing a cartwheel\", across video models: older ones twist the hips and fold the spine without ever getting over; Meta Muse finally makes it, then spins an extra turn.",
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "thumb": "https://pbs.twimg.com/amplify_video_thumb/2134092874308300800/img/ih33cIU_rmRFuGFF.jpg"
  },
  {
   "id": "x-2132295865163563422",
@@ -1143,6 +1124,26 @@
   ],
   "note": "货架像海浪一样一排排倒下，直接穿过推着车的顾客，人和车都没事。事实核查判定为 AI 生成。",
   "note_en": "Shelves topple row after row like a wave and pass straight through a shopper with a cart, who stays untouched. Fact-checkers ruled it AI-generated.",
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "thumb": "https://pbs.twimg.com/amplify_video_thumb/2132295837699215360/img/8g7c74dZXLzpZG4d.jpg"
+ },
+ {
+  "id": "x-2134783734377513314",
+  "title": "摩托车撞山羊，车手笑翻",
+  "title_en": "Motorbike hits a goat, riders crack up",
+  "url": "https://x.com/jwalkermobile/status/2134783734377513314",
+  "src": "https://leadstories.com/hoax-alert/2026/12/fact-check-fake-video-shows-motorcyclists-laughing-after-a-collision-with-goat.html",
+  "model": "未知",
+  "model_en": "Unknown",
+  "year": 2026,
+  "score": 4,
+  "tags": [
+   "物理崩坏",
+   "肢体乱飞"
+  ],
+  "note": "撞上的一瞬间羊和车一起变形：羊头从屁股的位置冒出来，车头和车灯消失又长出一套新的。摔成这样，车手还在哈哈大笑。",
+  "note_en": "At the moment of impact the goat and bike morph together: the goat’s head emerges where its rear was, and the forks and headlight vanish and grow back. After a crash like that, the riders just laugh.",
+  "added": "2026-12-28",
+  "thumb": "https://pbs.twimg.com/amplify_video_thumb/2134783708477468672/img/Eu4C6ddIoSH_dNRM.jpg"
  }
 ]
